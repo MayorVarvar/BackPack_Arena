@@ -22,7 +22,7 @@ public record InventorySnapshot(ItemStack[] contents, Location location, GameMod
         player.getInventory().clear();
         player.getInventory().setContents(contents);
         player.setGameMode(gameMode);
-        if (location.getWorld() != null) {
+        if (location != null && location.getWorld() != null) {
             player.teleport(location);
         }
         player.updateInventory();

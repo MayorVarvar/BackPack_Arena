@@ -1,7 +1,14 @@
 .gradle/
-build/
+/build/
+/backpack-arena/build/
+/backpack-arena-client/build/
+**/.godot/
+**/__pycache__/
+*.pyc
+logs/
 out/
 run/
 .idea/
 *.iml
 .vscode/
+_BackpackArena_updates/

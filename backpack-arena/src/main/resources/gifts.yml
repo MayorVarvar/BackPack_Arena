@@ -1,0 +1,104 @@
+# Дары сезона. В начале матча игрок выбирает один дар из `choices` случайных — дар действует
+# весь матч. Каждый дар есть у всех с уровнем 1; жетоны даров (награда испытаний сезона,
+# меню «Испытания» → «Дары») поднимают уровень, 1 жетон = +1 уровень. Со сменой сезона
+# уровни и жетоны обнуляются.
+#
+# Уровень дара (levels: 1, 2, 3 по порядку) — любые из полей:
+#   effects:   эффекты в бою, как у предметов (START, TIMER, ON_ATTACKED; ON_HIT и ON_CRIT
+#              у дара не работают — у него нет оружия)
+#   modifiers: те же ключи, что у реликвий (max-hp, crit, accuracy, …)
+#   shop:      gold — золото в начале каждого раунда; rerolls — бесплатные обновления магазина
+#              за раунд; sale — прибавка к шансу скидки; item-every + item-rarity — раз в N
+#              раундов случайный предмет героя этой редкости в хранилище
+
+# false — дары выключены: в начале матча дар не предлагается, боты играют без даров, меню «Дары»
+# показывает их только для справки. Уровни и жетоны игроков сохраняются.
+enabled: false
+
+choices: 3
+
+gifts:
+  golden_purse:
+    name: "Тугой кошелёк"
+    material: RAW_GOLD
+    levels:
+      - { shop: { gold: 1 } }
+      - { shop: { gold: 2 } }
+      - { shop: { gold: 3 } }
+  merchant_map:
+    name: "Карта торговца"
+    material: FILLED_MAP
+    levels:
+      - { shop: { rerolls: 1 } }
+      - { shop: { rerolls: 2 } }
+      - { shop: { rerolls: 3 } }
+  bargain:
+    name: "Торговая жилка"
+    material: EMERALD
+    levels:
+      - { shop: { sale: 0.10 } }
+      - { shop: { sale: 0.15 } }
+      - { shop: { sale: 0.20 } }
+  supply_crate:
+    name: "Кувшин с припасами"
+    material: DECORATED_POT
+    levels:
+      - { shop: { item-every: 3, item-rarity: COMMON } }
+      - { shop: { item-every: 2, item-rarity: COMMON } }
+      - { shop: { item-every: 2, item-rarity: RARE } }
+  iron_skin:
+    name: "Железная кожа"
+    material: IRON_NUGGET
+    levels:
+      - { effects: [ { trigger: START, action: ARMOR, amount: 10 } ] }
+      - { effects: [ { trigger: START, action: ARMOR, amount: 18 } ] }
+      - { effects: [ { trigger: START, action: ARMOR, amount: 26 } ] }
+  life_root:
+    name: "Корень жизни"
+    material: BEETROOT
+    levels:
+      - { modifiers: { max-hp: 8 } }
+      - { modifiers: { max-hp: 14 } }
+      - { modifiers: { max-hp: 20 } }
+  quick_hands:
+    name: "Быстрые руки"
+    material: SUGAR
+    levels:
+      - { effects: [ { trigger: START, action: HASTE, amount: 3 } ] }
+      - { effects: [ { trigger: START, action: HASTE, amount: 5 } ] }
+      - { effects: [ { trigger: START, action: HASTE, amount: 7 } ] }
+  sharp_edge:
+    name: "Острая грань"
+    material: QUARTZ
+    levels:
+      - { effects: [ { trigger: START, action: EMPOWER, amount: 1 } ] }
+      - { effects: [ { trigger: START, action: EMPOWER, amount: 2 } ] }
+      - { effects: [ { trigger: START, action: EMPOWER, amount: 3 } ] }
+  thorn_crown:
+    name: "Терновый венец"
+    material: DEAD_BUSH
+    levels:
+      - { effects: [ { trigger: START, action: THORNS, amount: 2 } ] }
+      - { effects: [ { trigger: START, action: THORNS, amount: 3 } ] }
+      - { effects: [ { trigger: START, action: THORNS, amount: 4 } ] }
+  first_aid:
+    name: "Походная аптечка"
+    material: GLOW_BERRIES
+    levels:
+      - { effects: [ { trigger: TIMER, action: HEAL, amount: 3, interval: 5 } ] }
+      - { effects: [ { trigger: TIMER, action: HEAL, amount: 4, interval: 5 } ] }
+      - { effects: [ { trigger: TIMER, action: HEAL, amount: 5, interval: 5 } ] }
+  master_eye:
+    name: "Глаз мастера"
+    material: SPIDER_EYE
+    levels:
+      - { modifiers: { crit: 0.04 } }
+      - { modifiers: { crit: 0.06 } }
+      - { modifiers: { crit: 0.08 } }
+  toxin_drop:
+    name: "Капля яда"
+    material: FERMENTED_SPIDER_EYE
+    levels:
+      - { effects: [ { trigger: START, action: POISON, amount: 2 } ] }
+      - { effects: [ { trigger: START, action: POISON, amount: 3 } ] }
+      - { effects: [ { trigger: START, action: POISON, amount: 4 } ] }

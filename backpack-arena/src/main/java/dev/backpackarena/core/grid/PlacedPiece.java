@@ -1,7 +1,6 @@
 package dev.backpackarena.core.grid;
 
 import dev.backpackarena.core.model.Cell;
-
 import java.util.List;
 
 /** Предмет или сумка, стоящие в рюкзаке. (x, y) — левый верхний угол формы. */

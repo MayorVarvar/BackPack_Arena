@@ -1,0 +1,128 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    "": -1,
+    "": 1,
+    "": -2,
+    "": 2,
+    "": -4,
+    "": 4,
+    "": -8,
+    "": 8,
+    "": -16,
+    "": 16,
+    "": -32,
+    "": 32,
+    "": -64,
+    "": 64,
+    "": -128,
+    "": 128,
+    "": -256,
+    "": 256,
+    "": -512,
+    "": 512
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_1_0.png",
+   "ascent": -125,
+   "height": 21,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_1_1.png",
+   "ascent": -125,
+   "height": 21,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_1_2.png",
+   "ascent": -125,
+   "height": 21,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_2_0.png",
+   "ascent": -125,
+   "height": 40,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_2_1.png",
+   "ascent": -125,
+   "height": 40,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_2_2.png",
+   "ascent": -125,
+   "height": 40,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_3_0.png",
+   "ascent": -125,
+   "height": 58,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_3_1.png",
+   "ascent": -125,
+   "height": 58,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_lid_3_2.png",
+   "ascent": -125,
+   "height": 58,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_arrow_up.png",
+   "ascent": -118,
+   "height": 5,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/storage_arrow_down.png",
+   "ascent": -118,
+   "height": 5,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

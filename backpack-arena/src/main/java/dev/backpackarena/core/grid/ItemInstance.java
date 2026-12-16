@@ -9,6 +9,15 @@ public final class ItemInstance {
     private final int id;
     private final ItemDef def;
     private int rotation;
+    private int delaySteps;
+
+    public int delaySteps() { return delaySteps; }
+
+    public void setDelaySteps(int steps) {
+        delaySteps = Math.clamp(steps, 0, 6);
+    }
+
+    public double delaySeconds() { return delaySteps * 0.5; }
     private boolean craftLocked;
     private int level = 1;
 
@@ -33,12 +42,17 @@ public final class ItemInstance {
         return def.shape().rotate(rotation);
     }
 
-    /** Поворот на 90°; возвращает false, если тип предмета не вращается. */
+    /** Поворот на 90° по часовой (четыре положения — полный круг); false — тип предмета не вращается. */
     public boolean rotate() {
-        if (!def.rotatable()) {
-            return false;
-        }
+        if (!def.rotatable()) return false;
         rotation = (rotation + 1) % 4;
+        return true;
+    }
+
+    /** Поворот на 90° против часовой. */
+    public boolean rotateBack() {
+        if (!def.rotatable()) return false;
+        rotation = (rotation + 3) % 4;
         return true;
     }
 

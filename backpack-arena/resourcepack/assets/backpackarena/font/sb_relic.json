@@ -1,0 +1,229 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/menu_relics.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_mana_crystal.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_blood_amulet.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_iron_idol.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_swarm_relic.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_forest_charm.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_fire_crystal.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_heart_stone.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_second_wind.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_ancestor_banner.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_hourglass.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_hawk_eye.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_beast_heart.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_ember.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_star_chart.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_fortress_seal.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_oath_ring.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_frost_rune.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_arcane_focus.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_queen_pheromone.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_pack_collar.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_obsidian_tip.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_wind_cloak.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_lucky_coin.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:item/relic_vital_flask.png",
+   "ascent": -136,
+   "height": 16,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

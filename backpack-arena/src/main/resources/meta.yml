@@ -1,0 +1,51 @@
+# Экономика вне матча: монеты, кубки, сундуки, магазин за монеты, ежедневные трофеи.
+# Числа — стартовое предложение, требуют плейтеста. Меняются без пересборки: /ba reload
+
+# Награда за матч (вдобавок к опыту, самоцветам и карточкам из economy.yml)
+match:
+  coins-per-match: 20
+  coins-per-win: 5          # за каждую победу в бою
+  trophies-per-win: 2       # кубки за победу в бою
+  trophies-full-run: 6      # за прохождение забега до конца
+
+# Сундуки: монеты и карточки — случайно в диапазоне, самоцветы — с шансом
+chests:
+  free:          {name: "Бесплатный сундук",          coins: [20, 40],   cards: [2, 4],   gem-chance: 0.05, gems: 1}
+  bronze:        {name: "Бронзовый сундук",           coins: [40, 80],   cards: [4, 8],   gem-chance: 0.10, gems: 1}
+  silver:        {name: "Серебряный сундук",          coins: [100, 160], cards: [10, 16], gem-chance: 0.25, gems: 2}
+  gold:          {name: "Золотой сундук",             coins: [220, 320], cards: [22, 32], gem-chance: 0.60, gems: 3}
+  daily_bronze:  {name: "Бронзовый ежедневный сундук", coins: [30, 60],  cards: [3, 6],   gem-chance: 0.10, gems: 1}
+  daily_silver:  {name: "Серебряный ежедневный сундук", coins: [80, 120], cards: [8, 12], gem-chance: 0.25, gems: 1}
+  daily_gold:    {name: "Золотой ежедневный сундук",  coins: [160, 240], cards: [16, 24], gem-chance: 0.50, gems: 2}
+
+# Бесплатный сундук — раз в столько часов
+free-chest-hours: 3
+
+# Путь побед: сундук на N-й победе в бою, после последнего этапа путь начинается заново
+win-road:
+  - {wins: 5,  chest: bronze}
+  - {wins: 10, chest: silver}
+  - {wins: 15, chest: gold}
+
+# Ежедневные трофеи: кубки, заработанные за сегодня. Этап забирается кнопкой.
+daily-trophies:
+  - {trophies: 0,  gems: 1}
+  - {trophies: 12, chest: daily_bronze}
+  - {trophies: 24, chest: daily_bronze}
+  - {trophies: 36, chest: daily_bronze}
+  - {trophies: 48, chest: daily_silver}
+  - {trophies: 60, chest: daily_gold}
+
+# Магазин за монеты. type: cards (count) или lootbox (как сундук: coins, cards, gem-chance, gems)
+shop:
+  cards_small: {name: "Пачка карточек",   price: 100, type: cards, count: 10}
+  cards_big:   {name: "Ящик карточек",    price: 450, type: cards, count: 50}
+  box_small:   {name: "Малый лутбокс",    price: 150, type: lootbox, coins: [50, 200],  cards: [5, 20],  gem-chance: 0.10, gems: 1}
+  box_big:     {name: "Большой лутбокс",  price: 500, type: lootbox, coins: [150, 650], cards: [20, 60], gem-chance: 0.40, gems: 2}
+
+# Магазин за самоцветы (вкладка «Магазин»): сундуки за самоцветы открываются сразу,
+# обмен — 1 самоцвет на coins-per-gem монет, товар дня из shop — со скидкой daily-discount.
+gem-shop:
+  chests: {bronze: 8, silver: 15, gold: 30}
+  coins-per-gem: 60
+  daily-discount: 0.3

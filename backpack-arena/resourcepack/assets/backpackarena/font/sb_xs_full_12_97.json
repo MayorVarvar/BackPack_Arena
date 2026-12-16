@@ -1,0 +1,29 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 2,
+    "": -1
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/text_xs_full_12.png",
+   "ascent": -12,
+   "height": 12,
+   "chars": [
+    "0123456789.,/%+-",
+    ":×АБВГДЕЁЖЗИЙКЛМ",
+    "НОПРСТУФХЦЧШЩЪЫЬ",
+    "ЭЮЯабвгдеёжзийкл",
+    "мнопрстуфхцчшщъы",
+    "ьэюяABCDEFGHIJKL",
+    "MNOPQRSTUVWXYZab",
+    "cdefghijklmnopqr",
+    "stuvwxyz!?()«»\"'",
+    "•·_*#№&<>=—…\u0000\u0000\u0000\u0000"
+   ]
+  }
+ ]
+}

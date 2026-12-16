@@ -1,5 +1,8 @@
 package dev.backpackarena.core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import dev.backpackarena.core.bot.BotFactory;
 import dev.backpackarena.core.combat.CombatEvent;
 import dev.backpackarena.core.combat.CombatResult;
@@ -10,13 +13,9 @@ import dev.backpackarena.core.crafting.CraftingEngine;
 import dev.backpackarena.core.model.HeroDef;
 import dev.backpackarena.core.model.ItemDef;
 import dev.backpackarena.core.run.RunState;
-import org.junit.jupiter.api.Test;
-
 import java.util.Arrays;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class CombatTest {
 
@@ -84,9 +83,7 @@ class CombatTest {
         CombatResult r = CombatSimulator.simulate(attacker, defender, content.combat(), 5);
         double hp = defender.hero().maxHp();
         for (CombatEvent e : r.events()) {
-            if (e.time() > 10) {
-                break;
-            }
+            if (e.time() > 10) break;
             hp = e.hp1();
         }
         return hp;

@@ -1,5 +1,10 @@
 package dev.backpackarena.core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import dev.backpackarena.core.content.ContentException;
 import dev.backpackarena.core.content.ContentLoader;
 import dev.backpackarena.core.crafting.CraftingEngine;
@@ -9,18 +14,12 @@ import dev.backpackarena.core.model.Cell;
 import dev.backpackarena.core.model.HeroDef;
 import dev.backpackarena.core.model.Rarity;
 import dev.backpackarena.core.run.RunState;
-import org.junit.jupiter.api.Test;
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class ContentAndEconomyTest {
 
@@ -104,6 +103,25 @@ class ContentAndEconomyTest {
         assertFalse(run.spend(1));
         assertEquals(Shop.Result.NOT_ENOUGH_GOLD, shop.reroll());
         assertEquals(0, run.gold());
+    }
+
+    /** Магазин в игре берёт купленное на курсор как последний предмет хранилища. */
+    @Test
+    void boughtItemLandsLastInStorage() {
+        var content = TestContent.get();
+        RunState run = new RunState("t", content.hero("bastion"), content, new Random(7));
+        run.addGold(1000);
+        Shop shop = run.shop();
+        List<Integer> slots = new java.util.ArrayList<>();
+        for (int i = 0; i < shop.offers().size(); i++) {
+            if (shop.offers().get(i) != null) slots.add(i);
+        }
+
+        for (int slot : slots.subList(0, 2)) {
+            String bought = shop.offers().get(slot).item().id();
+            assertEquals(Shop.Result.OK, shop.buy(slot));
+            assertEquals(bought, run.storage().get(run.storage().size() - 1).def().id());
+        }
     }
 
     @Test

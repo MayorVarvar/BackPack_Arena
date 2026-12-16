@@ -6,7 +6,7 @@ fatigue-start: 30       # с этой секунды обе стороны по�
 fatigue-damage: 1       # урон за тик усталости × номер тика
 min-speed: 0.25         # множитель скорости атак (Холод/Ускорение) ограничен
 max-speed: 3.0
-max-logged-events: 400
+max-logged-events: 1500
 
 status:
   burn-damage: 1        # урон за стак Ожога (через броню), стак спадает на burn-decay

@@ -15,15 +15,20 @@ shop:
   reroll-costs: [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3]   # последний повторяется
   craft-hammer-base: 5  # ускоренный крафт: 5, 10, 15...
   craft-hammer-step: 5
-  # Веса редкостей с указанного раунда (раунд: {редкость: вес})
+  # Камень изгнания: убирает предмет из предложений до конца матча. 1, 2, 3... зол.
+  # Открывается на уровне аккаунта account-unlocks.banish-level (progression.yml).
+  banish-base: 1
+  banish-step: 1
+  # Веса редкостей с указанного раунда (раунд: {редкость: вес}).
+  # Уникальные предметы в магазине не продаются — их выбирают в раунде unique-round.
   rarity-weights:
     1:  {COMMON: 80, RARE: 20}
-    3:  {COMMON: 60, RARE: 30, EPIC: 10, UNIQUE: 3}
-    5:  {COMMON: 45, RARE: 35, EPIC: 15, LEGENDARY: 5, UNIQUE: 5}
-    7:  {COMMON: 30, RARE: 35, EPIC: 25, LEGENDARY: 10, UNIQUE: 5}
-    9:  {COMMON: 20, RARE: 30, EPIC: 30, LEGENDARY: 15, MYTHIC: 5, UNIQUE: 5}
-    11: {COMMON: 10, RARE: 25, EPIC: 35, LEGENDARY: 20, MYTHIC: 10, UNIQUE: 5}
-    13: {COMMON: 5, RARE: 20, EPIC: 35, LEGENDARY: 25, MYTHIC: 15, UNIQUE: 5}
+    3:  {COMMON: 60, RARE: 30, EPIC: 10}
+    5:  {COMMON: 45, RARE: 35, EPIC: 15, LEGENDARY: 5}
+    7:  {COMMON: 30, RARE: 35, EPIC: 25, LEGENDARY: 10}
+    9:  {COMMON: 20, RARE: 30, EPIC: 30, LEGENDARY: 15, MYTHIC: 5}
+    11: {COMMON: 10, RARE: 25, EPIC: 35, LEGENDARY: 20, MYTHIC: 10}
+    13: {COMMON: 5, RARE: 20, EPIC: 35, LEGENDARY: 25, MYTHIC: 15}
 
 match:
   lives: 4
@@ -31,6 +36,9 @@ match:
   relic-round: 5        # в начале этого раунда — выбор реликвии
   relic-choices: 3
   max-relics: 3
+  unique-round: 9       # в начале этого раунда — выбор уникального предмета
+  unique-choices: 2
+  unique-reroll-cost: 10  # один реролл выбора
   storage-size: 27      # временное хранилище = основной инвентарь игрока
 
 rewards:
@@ -38,3 +46,7 @@ rewards:
   xp-per-match: 30
   gems-per-win: 1
   gems-full-run: 10     # за прохождение до wins-to-finish
+  # Карточки предметов — улучшение предметов вне матча (progression.yml, item-upgrades)
+  cards-per-match: 3
+  cards-per-win: 1
+  cards-full-run: 5

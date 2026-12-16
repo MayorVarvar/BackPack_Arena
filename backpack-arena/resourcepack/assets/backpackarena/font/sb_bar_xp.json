@@ -1,0 +1,76 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_1.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_2.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_4.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_8.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_16.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_32.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_64.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_xp_128.png",
+   "ascent": -24,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

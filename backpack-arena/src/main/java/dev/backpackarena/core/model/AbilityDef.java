@@ -3,7 +3,7 @@ package dev.backpackarena.core.model;
 import java.util.Map;
 
 /**
- * Способность героя. {@code type} выбирает реализацию в CombatSimulator,
+ * Способность героя. {@code type} выбирает реализацию в пакете core.combat.engine,
  * {@code params} — числа из heroes.yml.
  */
 public record AbilityDef(Type type, String name, String description, double cooldown, Map<String, Double> params) {

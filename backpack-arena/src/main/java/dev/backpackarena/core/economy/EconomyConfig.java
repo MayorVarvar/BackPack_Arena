@@ -1,7 +1,6 @@
 package dev.backpackarena.core.economy;
 
 import dev.backpackarena.core.model.Rarity;
-
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -22,23 +21,27 @@ public record EconomyConfig(
         List<Integer> rerollCosts,
         int craftHammerBase,
         int craftHammerStep,
+        int banishBase,
+        int banishStep,
         int lives,
         int winsToFinish,
         int relicRound,
         int relicChoices,
         int maxRelics,
+        int uniqueRound,
+        int uniqueChoices,
+        int uniqueRerollCost,
         int storageSize,
         TreeMap<Integer, EnumMap<Rarity, Double>> rarityWeights,
         Rewards rewards) {
 
-    public record Rewards(int xpPerWin, int xpPerMatch, int gemsPerWin, int gemsForFullRun) {
+    public record Rewards(int xpPerWin, int xpPerMatch, int gemsPerWin, int gemsForFullRun,
+                          int cardsPerMatch, int cardsPerWin, int cardsForFullRun) {
     }
 
     /** Доход в начале раунда {@code round} (раунд 1 — стартовое золото). */
     public int income(int round, boolean wonLast, int streak) {
-        if (round <= 1) {
-            return startGold;
-        }
+        if (round <= 1) return startGold;
         int income = Math.min(baseIncome + incomeGrowth * (round - 2), maxIncome);
         if (wonLast) {
             income += winBonus + Math.min(streak, streakCap) * streakBonus;
@@ -54,6 +57,11 @@ public record EconomyConfig(
 
     public int craftHammerCost(int uses) {
         return craftHammerBase + craftHammerStep * uses;
+    }
+
+    /** Цена камня изгнания после {@code uses} использований в матче: 1, 2, 3... */
+    public int banishCost(int uses) {
+        return banishBase + banishStep * uses;
     }
 
     public Map<Rarity, Double> weightsFor(int round) {

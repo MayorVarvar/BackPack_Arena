@@ -27,6 +27,6 @@ public record CombatConfig(
                 1, 20,
                 30, 20, 300,
                 0.25, 3.0,
-                400);
+                1500);
     }
 }

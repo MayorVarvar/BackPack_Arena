@@ -1,0 +1,51 @@
+# Коллекция вне матча: карты редкостей, улучшение предметов, кирки и артефакты, предложения дня.
+# Редкости: COMMON | RARE | EPIC | LEGENDARY | MYTHIC | UNIQUE
+
+# Карты редкостей. Награды дают «N карточек» (матч, сундуки, квесты, обучение) — каждая карта
+# получает случайную редкость по этим долям. Предмет улучшается только картами своей редкости.
+cards:
+  drop-weights: {COMMON: 50, RARE: 27, EPIC: 14, LEGENDARY: 6, MYTHIC: 2, UNIQUE: 1}
+
+# Улучшение предмета на уровень 2, 3, 4, 5: карты его редкости + монеты.
+# Монеты умножаются на coin-multiplier редкости. Максимальный уровень и бонус за уровень —
+# progression.yml (item-upgrades: max-level, bonus-per-level).
+upgrade:
+  cards: [5, 10, 20, 40]
+  coins: [50, 120, 250, 500]
+  coin-multiplier: {COMMON: 1, RARE: 1.5, EPIC: 2, LEGENDARY: 3, MYTHIC: 4, UNIQUE: 3}
+
+# Кирки — валюта для добычи артефактов. Даются за матч:
+pickaxes:
+  per-match: 3      # за любой завершённый матч
+  per-win: 1        # за каждую победу в бою
+  full-run: 5       # за полный забег
+
+# Артефакты (реликвии матча). В выбор реликвии в матче попадают только открытые артефакты.
+artifacts:
+  require-discovery: true          # false — все артефакты открыты сразу, кирка только повышает уровни
+  starter-rarities: [COMMON]       # эти редкости открыты у всех с самого начала
+  # и эти артефакты (id из relics.yml) — тоже; остальные добываются киркой
+  starter-ids: [mana_crystal, blood_amulet, iron_idol, swarm_relic, forest_charm, fire_crystal, heart_stone, second_wind]
+  dig-cost: 10                     # кирок за одну добычу
+  # шанс редкости при добыче (редкость без артефактов пропускается)
+  dig-weights: {COMMON: 45, RARE: 30, EPIC: 16, LEGENDARY: 7, MYTHIC: 2, UNIQUE: 1}
+  # всего копий для уровня 2, 3, 4, 5 (первая находка — копия 1; стартовый артефакт уже имеет 1)
+  level-copies: [2, 4, 7, 12]
+  bonus-per-level: 0.15            # +15% к бонусам артефакта за каждый уровень после первого
+
+# Предложения дня в «Магазине» главного меню: свой набор у каждого игрока, обновляется в полночь
+# (время сервера). Каждую позицию можно купить один раз. Реролл — новый набор за самоцветы.
+daily-offers:
+  slots: 6
+  rerolls: 3            # рероллов в сутки
+  reroll-gems: 10       # цена реролла
+  # type: cards (нужна rarity) | pickaxes; count: [мин, макс]; price-each — цена за штуку;
+  # currency: coins | gems; weight — частота позиции
+  pool:
+    - {type: cards, rarity: COMMON,    count: [8, 15], price-each: 10,  currency: coins, weight: 30}
+    - {type: cards, rarity: RARE,      count: [5, 10], price-each: 20,  currency: coins, weight: 25}
+    - {type: cards, rarity: EPIC,      count: [3, 6],  price-each: 40,  currency: coins, weight: 18}
+    - {type: cards, rarity: LEGENDARY, count: [2, 4],  price-each: 80,  currency: coins, weight: 10}
+    - {type: cards, rarity: MYTHIC,    count: [1, 2],  price-each: 150, currency: coins, weight: 5}
+    - {type: cards, rarity: UNIQUE,    count: [1, 2],  price-each: 4,   currency: gems,  weight: 4}
+    - {type: pickaxes,                 count: [5, 15], price-each: 12,  currency: coins, weight: 20}

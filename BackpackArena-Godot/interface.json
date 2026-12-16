@@ -1,0 +1,113 @@
+{
+  "ui_reroll": {
+    "name": "Обновить",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_reroll",
+      "tile_reroll",
+      "tile_reroll_l",
+      "menu_reroll"
+    ]
+  },
+  "ui_craft": {
+    "name": "Крафт",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_craft",
+      "tile_recipes",
+      "tile_recipes_l"
+    ]
+  },
+  "tile_banish": {
+    "name": "Изгнание",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "tile_banish",
+      "tile_banish_l"
+    ]
+  },
+  "ui_hand": {
+    "name": "Выкуп",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_hand"
+    ]
+  },
+  "tile_check": {
+    "name": "Куплено",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "tile_check",
+      "tile_check_l"
+    ]
+  },
+  "ui_gold": {
+    "name": "Монеты",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_gold"
+    ]
+  },
+  "ui_shop": {
+    "name": "Магазин",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_shop"
+    ]
+  },
+  "ui_backpack": {
+    "name": "Рюкзак",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_backpack"
+    ]
+  },
+  "ui_battle": {
+    "name": "В бой",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_battle"
+    ]
+  },
+  "ui_heart": {
+    "name": "Жизни",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_heart",
+      "tile_heart",
+      "tile_heart_l",
+      "menu_lives"
+    ]
+  },
+  "ui_trophy": {
+    "name": "Победы",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_trophy",
+      "tile_trophy",
+      "tile_trophy_l"
+    ]
+  },
+  "ui_gem": {
+    "name": "Самоцветы",
+    "category": "UI",
+    "rarity": "UI",
+    "textures": [
+      "ui_gem",
+      "tile_gems",
+      "tile_gems_l",
+      "menu_gem"
+    ]
+  }
+}

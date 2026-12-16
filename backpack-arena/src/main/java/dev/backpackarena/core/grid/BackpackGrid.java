@@ -1,7 +1,6 @@
 package dev.backpackarena.core.grid;
 
 import dev.backpackarena.core.model.Cell;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -50,22 +49,14 @@ public final class BackpackGrid {
     public Result check(ItemInstance inst, int x, int y) {
         List<Cell> cells = inst.shape().at(x, y);
         for (Cell c : cells) {
-            if (!inBounds(c)) {
-                return Result.OUT_OF_BOUNDS;
-            }
+            if (!inBounds(c)) return Result.OUT_OF_BOUNDS;
         }
         for (Cell c : cells) {
             if (inst.def().isBag()) {
-                if (bagCells.containsKey(c)) {
-                    return Result.OVERLAP;
-                }
+                if (bagCells.containsKey(c)) return Result.OVERLAP;
             } else {
-                if (!bagCells.containsKey(c)) {
-                    return Result.NO_BAG;
-                }
-                if (itemCells.containsKey(c)) {
-                    return Result.OVERLAP;
-                }
+                if (!bagCells.containsKey(c)) return Result.NO_BAG;
+                if (itemCells.containsKey(c)) return Result.OVERLAP;
             }
         }
         return Result.OK;
@@ -73,9 +64,7 @@ public final class BackpackGrid {
 
     public Result place(ItemInstance inst, int x, int y) {
         Result r = check(inst, x, y);
-        if (r != Result.OK) {
-            return r;
-        }
+        if (r != Result.OK) return r;
         PlacedPiece piece = new PlacedPiece(inst, x, y);
         Map<Cell, PlacedPiece> index = inst.def().isBag() ? bagCells : itemCells;
         (inst.def().isBag() ? bags : items).add(piece);
@@ -88,9 +77,7 @@ public final class BackpackGrid {
     public Result remove(PlacedPiece piece) {
         if (piece.item().def().isBag()) {
             for (Cell c : piece.cells()) {
-                if (itemCells.containsKey(c)) {
-                    return Result.BAG_NOT_EMPTY;
-                }
+                if (itemCells.containsKey(c)) return Result.BAG_NOT_EMPTY;
             }
             bags.remove(piece);
             piece.cells().forEach(bagCells::remove);
@@ -109,9 +96,7 @@ public final class BackpackGrid {
             inst.setRotation(original + r);
             for (int y = 0; y < HEIGHT; y++) {
                 for (int x = 0; x < WIDTH; x++) {
-                    if (check(inst, x, y) == Result.OK) {
-                        return Optional.of(new Cell(x, y));
-                    }
+                    if (check(inst, x, y) == Result.OK) return Optional.of(new Cell(x, y));
                 }
             }
         }
@@ -133,9 +118,7 @@ public final class BackpackGrid {
 
     public Optional<PlacedPiece> find(ItemInstance inst) {
         for (PlacedPiece p : inst.def().isBag() ? bags : items) {
-            if (p.item() == inst) {
-                return Optional.of(p);
-            }
+            if (p.item() == inst) return Optional.of(p);
         }
         return Optional.empty();
     }
@@ -149,6 +132,18 @@ public final class BackpackGrid {
                 if (other != null && other != piece) {
                     result.add(other);
                 }
+            }
+        }
+        return result;
+    }
+
+    /** Предметы, стоящие на звёздных клетках (★) данного предмета, без повторов. */
+    public Set<PlacedPiece> starNeighbours(PlacedPiece piece) {
+        Set<PlacedPiece> result = new LinkedHashSet<>();
+        for (Cell c : piece.item().shape().starsAt(piece.x(), piece.y())) {
+            PlacedPiece other = itemCells.get(c);
+            if (other != null && other != piece) {
+                result.add(other);
             }
         }
         return result;

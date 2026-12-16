@@ -10,6 +10,7 @@ commands:
     description: Backpack Arena
     usage: /ba help
     aliases: [arena, backpack]
+    permission: backpackarena.play
 
 permissions:
   backpackarena.play:

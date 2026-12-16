@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.backpackarena.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractContainerScreenMixin",
+    "ContainerScreenAccess",
+    "ContainerScreenMixin",
+    "ArenaMenuScaleMixin",
+    "ArenaMenuHandMixin",
+    "ArenaHudMixin",
+    "BookViewAccess",
+    "InventorySlotsMixin",
+    "LobbyInventoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+
+
+

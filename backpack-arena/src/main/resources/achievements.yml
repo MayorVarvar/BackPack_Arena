@@ -1,0 +1,56 @@
+# Достижения (Профиль → «Достижения»). Ступень достигнута, когда счётчик stat >= target;
+# забрать награду — кнопкой: очки достижений (points) и монеты (coins).
+# stat: MATCHES, FIGHT_WINS, BEST_RUN, FLAWLESS, TROPHIES, HEROES, UPGRADES, SEASON_LEVEL
+# icon — иконка категории из ресурс-пака (tools/ui_icons.py).
+categories:
+  journey:
+    name: "Путь игрока"
+    icon: tile_profile
+    list:
+      - {id: matches_1,   name: "Первый рюкзак",      stat: MATCHES, target: 1,   points: 5,  coins: 20}
+      - {id: matches_10,  name: "Завсегдатай арены",  stat: MATCHES, target: 10,  points: 10, coins: 50}
+      - {id: matches_50,  name: "Бывалый",            stat: MATCHES, target: 50,  points: 20, coins: 150}
+      - {id: matches_200, name: "Ветеран рюкзаков",   stat: MATCHES, target: 200, points: 40, coins: 400}
+  battles:
+    name: "Сражения"
+    icon: tile_play
+    list:
+      - {id: wins_10,     name: "Первая кровь",       stat: FIGHT_WINS, target: 10,   points: 5,  coins: 30}
+      - {id: wins_100,    name: "Боец",               stat: FIGHT_WINS, target: 100,  points: 15, coins: 120}
+      - {id: wins_500,    name: "Гроза арены",        stat: FIGHT_WINS, target: 500,  points: 30, coins: 300}
+      - {id: wins_2000,   name: "Легенда арены",      stat: FIGHT_WINS, target: 2000, points: 60, coins: 800}
+      - {id: run_5,       name: "Серия пяти",         stat: BEST_RUN,   target: 5,    points: 10, coins: 60}
+      - {id: run_10,      name: "Полный забег",       stat: BEST_RUN,   target: 10,   points: 20, coins: 150}
+      - {id: flawless_1,  name: "Без единой царапины", stat: FLAWLESS,  target: 1,    points: 25, coins: 200}
+      - {id: flawless_10, name: "Неуязвимый",         stat: FLAWLESS,   target: 10,   points: 50, coins: 600}
+  arenas:
+    name: "Арены"
+    icon: tile_arenas
+    list:
+      - {id: trophies_30,  name: "Пропуск на рынок",   stat: TROPHIES, target: 30,  points: 5,  coins: 30}
+      - {id: trophies_80,  name: "Гость волшебника",   stat: TROPHIES, target: 80,  points: 10, coins: 60}
+      - {id: trophies_150, name: "Пасечник",           stat: TROPHIES, target: 150, points: 15, coins: 100}
+      - {id: trophies_250, name: "Следопыт чащи",      stat: TROPHIES, target: 250, points: 20, coins: 150}
+      - {id: trophies_400, name: "Мастер кузницы",     stat: TROPHIES, target: 400, points: 30, coins: 250}
+      - {id: trophies_800, name: "Чемпион",            stat: TROPHIES, target: 800, points: 50, coins: 500}
+  heroes:
+    name: "Герои"
+    icon: tile_hero_bastion
+    list:
+      - {id: heroes_2, name: "Новый знакомый", stat: HEROES, target: 2, points: 10, coins: 50}
+      - {id: heroes_3, name: "Компания",       stat: HEROES, target: 3, points: 15, coins: 100}
+      - {id: heroes_4, name: "Полный отряд",   stat: HEROES, target: 4, points: 25, coins: 200}
+  collection:
+    name: "Улучшения"
+    icon: tile_cards
+    list:
+      - {id: upgrades_1,  name: "Первая заточка", stat: UPGRADES, target: 1,  points: 5,  coins: 20}
+      - {id: upgrades_10, name: "Подмастерье",    stat: UPGRADES, target: 10, points: 15, coins: 100}
+      - {id: upgrades_40, name: "Кузнец",         stat: UPGRADES, target: 40, points: 30, coins: 300}
+  season:
+    name: "Сезон"
+    icon: season_star
+    list:
+      - {id: season_5,  name: "Разгон",          stat: SEASON_LEVEL, target: 5,  points: 10, coins: 50}
+      - {id: season_15, name: "Середина пути",   stat: SEASON_LEVEL, target: 15, points: 20, coins: 150}
+      - {id: season_27, name: "Пропуск пройден", stat: SEASON_LEVEL, target: 27, points: 40, coins: 400}
