@@ -3,7 +3,9 @@
 # category: WEAPON | ARMOR | POTION | FOOD | PET | MAGIC | MATERIAL | ACCESSORY | BAG
 # material: иконка — имя Material из Paper (https://jd.papermc.io/paper/1.21.4/org/bukkit/Material.html)
 # shape:    строки из X и точек; для сумок — клетки, которые сумка даёт рюкзаку
-# hero:     id героя (только ему) — без поля предмет общий
+# hero:     id героя: предмет есть в магазине и в выборе только у этого героя. Без поля — общий
+#           (сумки, еда, зелья, слитки, простые мечи и т. п.). Рецепт героя — из его и общих
+#           предметов, общий рецепт — только из общих.
 # in-shop:  false — только крафт
 # weapon:   damage: [мин, макс], cooldown (с), stamina, accuracy (0..1), crit, ranged, pet
 # effects:  trigger START | TIMER | ON_HIT | ON_CRIT | ON_ATTACKED
@@ -12,6 +14,22 @@
 items:
 
   # ------------------------------------------------------------------ сумки
+  tiny_pouch:
+    name: "Кармашек"
+    description: "Одна клетка — закрыть дыру в раскладке."
+    rarity: COMMON
+    category: BAG
+    material: WHITE_BUNDLE
+    shape: ["X"]
+    price: 1
+  twin_pouch:
+    name: "Двойной кармашек"
+    description: "Две клетки в ряд; поворачивается."
+    rarity: COMMON
+    category: BAG
+    material: ORANGE_BUNDLE
+    shape: ["XX"]
+    price: 2
   leather_pouch:
     name: "Кожаный мешочек"
     rarity: COMMON
@@ -47,7 +65,6 @@ items:
     material: RED_BUNDLE
     shape: ["XXX", "XXX", "XXX"]
     price: 10
-    rotatable: false
 
   # ------------------------------------------------------------------ оружие
   wooden_sword:
@@ -59,20 +76,22 @@ items:
     shape: ["X", "X"]
     price: 3
     tags: [melee]
-    weapon: {damage: [3, 5], cooldown: 1.8, stamina: 1.0, accuracy: 0.85}
+    weapon: {damage: [3, 5], cooldown: 1.8, stamina: 0.8, accuracy: 0.85}
   stone_axe:
     name: "Каменный топор"
     rarity: COMMON
     category: WEAPON
+    hero: bastion
     material: STONE_AXE
     shape: ["X", "X"]
     price: 4
     tags: [melee]
-    weapon: {damage: [5, 8], cooldown: 2.4, stamina: 1.3, accuracy: 0.8}
+    weapon: {damage: [5, 8], cooldown: 2.4, stamina: 1.2, accuracy: 0.8}
   bow:
     name: "Лук"
     rarity: COMMON
     category: WEAPON
+    hero: silva
     material: BOW
     shape: ["X", "X"]
     price: 4
@@ -87,25 +106,27 @@ items:
     shape: ["X", "X", "X"]
     price: 8
     tags: [melee]
-    weapon: {damage: [7, 9], cooldown: 1.8, stamina: 1.2, accuracy: 0.85}
+    weapon: {damage: [7, 9], cooldown: 1.8, stamina: 0.8, accuracy: 0.85}
   crossbow:
     name: "Арбалет"
     rarity: RARE
     category: WEAPON
+    hero: silva
     material: CROSSBOW
     shape: ["XX"]
     price: 7
     tags: [ranged]
-    weapon: {damage: [6, 10], cooldown: 2.6, stamina: 1.0, accuracy: 0.75, crit: 0.10, ranged: true}
+    weapon: {damage: [6, 10], cooldown: 2.6, stamina: 1.15, accuracy: 0.75, crit: 0.10, ranged: true}
   blaze_rod:
     name: "Огненный стержень"
     rarity: RARE
     category: WEAPON
+    hero: elma
     material: BLAZE_ROD
     shape: ["X", "X"]
     price: 6
     tags: [magic, fire, ranged]
-    weapon: {damage: [4, 7], cooldown: 2.2, stamina: 0.8, accuracy: 0.8, ranged: true}
+    weapon: {damage: [4, 7], cooldown: 2.2, stamina: 0.85, accuracy: 0.8, ranged: true}
     effects:
       - {trigger: ON_HIT, action: BURN, amount: 2, mana: 2}
   diamond_sword:
@@ -118,18 +139,19 @@ items:
     price: 16
     in-shop: false
     tags: [melee]
-    weapon: {damage: [14, 18], cooldown: 2.0, stamina: 1.4, accuracy: 0.85, crit: 0.05}
+    weapon: {damage: [14, 18], cooldown: 2.0, stamina: 0.95, accuracy: 0.85, crit: 0.05}
   flame_staff:
     name: "Посох пламени"
     description: "Огненный стержень + осколок аметиста."
     rarity: EPIC
     category: WEAPON
+    hero: elma
     material: BREEZE_ROD
     shape: ["X", "X"]
     price: 14
     in-shop: false
     tags: [magic, fire, ranged]
-    weapon: {damage: [8, 12], cooldown: 2.2, stamina: 0.8, accuracy: 0.8, ranged: true}
+    weapon: {damage: [8, 12], cooldown: 2.2, stamina: 0.85, accuracy: 0.8, ranged: true}
     effects:
       - {trigger: ON_HIT, action: BURN, amount: 3, mana: 2}
       - {trigger: TIMER, action: MANA, amount: 2, interval: 2}
@@ -137,34 +159,36 @@ items:
     name: "Трезубец"
     rarity: LEGENDARY
     category: WEAPON
+    hero: elma
     material: TRIDENT
     shape: ["X", "X", "X"]
     price: 16
     tags: [ranged]
-    weapon: {damage: [14, 20], cooldown: 2.6, stamina: 1.3, accuracy: 0.75, ranged: true}
+    weapon: {damage: [14, 20], cooldown: 2.6, stamina: 1.05, accuracy: 0.75, ranged: true}
     effects:
       - {trigger: ON_HIT, action: CHILL, amount: 1}
   netherite_axe:
     name: "Незеритовый топор"
     rarity: LEGENDARY
     category: WEAPON
+    hero: bastion
     material: NETHERITE_AXE
     shape: ["XX", "XX"]
     price: 18
-    rotatable: false
     tags: [melee]
-    weapon: {damage: [22, 28], cooldown: 3.0, stamina: 1.8, accuracy: 0.8}
+    weapon: {damage: [22, 28], cooldown: 3.0, stamina: 1.5, accuracy: 0.8}
     effects:
       - {trigger: ON_HIT, action: STUN, amount: 1, chance: 0.2}
   mace:
     name: "Булава"
     rarity: MYTHIC
     category: WEAPON
+    hero: bastion
     material: MACE
     shape: ["X", "X"]
     price: 24
     tags: [melee]
-    weapon: {damage: [30, 40], cooldown: 3.4, stamina: 2.0, accuracy: 0.8}
+    weapon: {damage: [30, 40], cooldown: 3.4, stamina: 1.65, accuracy: 0.8}
     effects:
       - {trigger: ON_CRIT, action: STUN, amount: 2}
 
@@ -181,10 +205,10 @@ items:
     name: "Щит"
     rarity: COMMON
     category: ARMOR
+    hero: bastion
     material: SHIELD
     shape: ["XX", "XX"]
     price: 5
-    rotatable: false
     effects:
       - {trigger: START, action: ARMOR, amount: 15}
       - {trigger: ON_ATTACKED, action: BLOCK, amount: 3, chance: 0.3}
@@ -192,22 +216,35 @@ items:
     name: "Железный нагрудник"
     rarity: RARE
     category: ARMOR
+    hero: bastion
     material: IRON_CHESTPLATE
     shape: ["XX", "XX"]
     price: 7
-    rotatable: false
     effects:
       - {trigger: START, action: ARMOR, amount: 30}
-  spiked_shield:
-    name: "Шипастый щит"
-    description: "Щит + кактус рядом."
+  reinforced_shield:
+    name: "Усиленный щит"
+    description: "Щит + кактус. Усиленные пластины вместо шипов."
     rarity: EPIC
     category: ARMOR
+    hero: bastion
     material: SHIELD
     shape: ["XX", "XX"]
     price: 12
     in-shop: false
-    rotatable: false
+    effects:
+      - {trigger: START, action: ARMOR, amount: 40}
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 7, chance: 0.4}
+  spiked_shield:
+    name: "Колючий щит"
+    description: "Щит + кактус. После боя можно выбрать усиленный щит."
+    rarity: EPIC
+    category: ARMOR
+    hero: bastion
+    material: SHIELD
+    shape: ["XX", "XX"]
+    price: 12
+    in-shop: false
     effects:
       - {trigger: START, action: ARMOR, amount: 25}
       - {trigger: START, action: THORNS, amount: 3}
@@ -227,10 +264,12 @@ items:
     name: "Бутылочка мёда"
     rarity: COMMON
     category: FOOD
+    hero: bortnik
     material: HONEY_BOTTLE
     price: 2
     effects:
       - {trigger: TIMER, action: HEAL, amount: 2, interval: 4}
+      - {trigger: TIMER, action: STAMINA, amount: 0.5, interval: 4}
   golden_apple:
     name: "Золотое яблоко"
     description: "Яблоко + золотой слиток."
@@ -270,6 +309,7 @@ items:
     name: "Взрывное зелье яда"
     rarity: RARE
     category: POTION
+    hero: bortnik
     material: SPLASH_POTION
     price: 6
     effects:
@@ -280,6 +320,7 @@ items:
     name: "Осколок аметиста"
     rarity: COMMON
     category: MAGIC
+    hero: elma
     material: AMETHYST_SHARD
     price: 3
     tags: [magic]
@@ -289,6 +330,7 @@ items:
     name: "Кактус"
     rarity: COMMON
     category: MATERIAL
+    hero: bastion
     material: CACTUS
     price: 2
     tags: [nature]
@@ -351,10 +393,11 @@ items:
     name: "Волчонок"
     rarity: RARE
     category: PET
+    hero: bortnik
     material: BONE
     price: 7
     tags: [pet]
-    weapon: {damage: [3, 5], cooldown: 2.0, stamina: 0, accuracy: 0.85, pet: true}
+    weapon: {damage: [4, 6], cooldown: 1.8, stamina: 0, accuracy: 0.85, pet: true}
 
   # ------------------------------------------------------------------ предметы героев
   guardian_shield:
@@ -366,7 +409,6 @@ items:
     shape: ["XX", "XX"]
     price: 10
     hero: bastion
-    rotatable: false
     effects:
       - {trigger: START, action: ARMOR, amount: 40}
       - {trigger: START, action: THORNS, amount: 2}
@@ -391,7 +433,7 @@ items:
     price: 10
     hero: elma
     tags: [magic, fire, ice, ranged]
-    weapon: {damage: [8, 12], cooldown: 2.4, stamina: 0.8, accuracy: 0.8, ranged: true}
+    weapon: {damage: [8, 12], cooldown: 2.4, stamina: 0.85, accuracy: 0.8, ranged: true}
     effects:
       - {trigger: ON_HIT, action: BURN, amount: 2, mana: 3}
       - {trigger: ON_HIT, action: CHILL, amount: 2, mana: 3}
@@ -416,7 +458,6 @@ items:
     price: 10
     hero: bortnik
     in-shop: false
-    rotatable: false
     tags: [pet, swarm]
     weapon: {damage: [4, 6], cooldown: 1.4, stamina: 0, accuracy: 0.85, pet: true}
     effects:
@@ -442,7 +483,7 @@ items:
     price: 10
     hero: silva
     tags: [ranged, nature]
-    weapon: {damage: [8, 14], cooldown: 2.2, stamina: 0.9, accuracy: 0.8, crit: 0.15, ranged: true}
+    weapon: {damage: [8, 14], cooldown: 2.2, stamina: 0.8, accuracy: 0.8, crit: 0.15, ranged: true}
     effects:
       - {trigger: ON_CRIT, action: POISON, amount: 2}
   hunter_quiver:
@@ -456,3 +497,1277 @@ items:
     effects:
       - {trigger: START, action: HASTE, amount: 3}
       - {trigger: TIMER, action: DAMAGE, amount: 3, interval: 4}
+
+  # ------------------------------------------------------------------ уникальные (выбор в раунде 9)
+  # В магазине не продаются: в раунде unique-round (economy.yml) игрок выбирает 1 из 2
+  # уникальных предметов — своего героя или общих ниже.
+  golden_fruit:
+    name: "Золотой плод"
+    description: "Плод, созревший у портала Края."
+    rarity: UNIQUE
+    category: FOOD
+    material: GOLDEN_CARROT
+    price: 10
+    tags: [food, nature]
+    effects:
+      - {trigger: START, action: ARMOR, amount: 10}
+      - {trigger: TIMER, action: HEAL, amount: 3, interval: 4}
+  ender_pearl:
+    name: "Жемчужина Края"
+    description: "Удар проходит сквозь пустоту."
+    rarity: UNIQUE
+    category: ACCESSORY
+    material: ENDER_PEARL
+    price: 10
+    effects:
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 10, chance: 0.25}
+      - {trigger: START, action: HASTE, amount: 2}
+  echo_horn:
+    name: "Рог эха"
+    description: "Его звук подгоняет всё снаряжение."
+    rarity: UNIQUE
+    category: ACCESSORY
+    material: GOAT_HORN
+    shape: ["X", "X"]
+    price: 10
+    effects:
+      - {trigger: START, action: HASTE, amount: 4}
+      - {trigger: TIMER, action: EMPOWER, amount: 1, interval: 6}
+  soul_lantern:
+    name: "Фонарь душ"
+    description: "Синее пламя жжёт врага и питает владельца."
+    rarity: UNIQUE
+    category: MAGIC
+    hero: elma
+    material: SOUL_LANTERN
+    shape: ["X", "X"]
+    price: 10
+    tags: [magic, fire]
+    effects:
+      - {trigger: TIMER, action: BURN, amount: 1, interval: 3}
+      - {trigger: START, action: LIFESTEAL, amount: 2}
+
+  # ------------------------------------------------------------------ звёздные клетки и новые предметы
+  # В shape символ * — звёздная клетка (★): предмет, поставленный на неё, получает star-bonus.
+  # star-bonus: [{filter, stat, amount}] — stat DAMAGE | SPEED | CRIT | ACCURACY | POWER,
+  #             filter any | категория (weapon, armor, food, pet, magic…) | метка (melee, ranged, fire…)
+  # per-star:   у эффекта — сила × число подходящих предметов на звёздах (0 — эффект не действует)
+
+  bread:
+    name: "Хлеб"
+    description: "Рядом с другой едой сытнее."
+    rarity: COMMON
+    category: FOOD
+    material: BREAD
+    shape: ["*X*"]
+    price: 2
+    tags: [food]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 2, interval: 4}
+      - {trigger: TIMER, action: HEAL, amount: 1, interval: 4, per-star: food}
+      - {trigger: TIMER, action: STAMINA, amount: 1, interval: 5}
+  sweet_berries:
+    name: "Сладкие ягоды"
+    rarity: COMMON
+    category: FOOD
+    material: SWEET_BERRIES
+    price: 2
+    tags: [food, nature]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 2, interval: 3}
+  snowball:
+    name: "Снежки"
+    description: "Слабо, зато часто и с холодком."
+    rarity: COMMON
+    category: WEAPON
+    hero: elma
+    material: SNOWBALL
+    price: 3
+    tags: [ranged, ice]
+    weapon: {damage: [2, 3], cooldown: 1.4, stamina: 0.5, accuracy: 0.8, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: CHILL, amount: 1, chance: 0.3}
+  whetstone:
+    name: "Точильный камень"
+    description: "Затачивает клинки, стоящие на звёздах."
+    rarity: COMMON
+    category: MATERIAL
+    material: GRINDSTONE
+    shape: [".*.", "*X*", ".*."]
+    price: 3
+    star-bonus:
+      - {filter: melee, stat: DAMAGE, amount: 1}
+  golden_sword:
+    name: "Золотой меч"
+    description: "Мягкий металл, быстрые удары."
+    rarity: RARE
+    category: WEAPON
+    hero: silva
+    material: GOLDEN_SWORD
+    shape: ["X", "X"]
+    price: 5
+    tags: [melee]
+    weapon: {damage: [4, 6], cooldown: 1.4, stamina: 0.6, accuracy: 0.85, crit: 0.10}
+
+  war_banner:
+    name: "Боевое знамя"
+    description: "Оружие на звёздах бьёт сильнее."
+    rarity: RARE
+    category: ACCESSORY
+    material: WHITE_BANNER
+    shape: ["*X*", "*X*"]
+    price: 6
+    star-bonus:
+      - {filter: weapon, stat: DAMAGE, amount: 2}
+  chainmail:
+    name: "Кольчуга"
+    rarity: RARE
+    category: ARMOR
+    hero: bastion
+    material: CHAINMAIL_CHESTPLATE
+    shape: ["XX", "XX"]
+    price: 6
+    effects:
+      - {trigger: START, action: ARMOR, amount: 20}
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 2, chance: 0.5}
+  picnic_basket:
+    name: "Корзина для пикника"
+    description: "Еда на звёздах лечит сильнее."
+    rarity: RARE
+    category: ACCESSORY
+    material: BARREL
+    shape: [".*.", "*X*", ".*."]
+    price: 5
+    star-bonus:
+      - {filter: food, stat: POWER, amount: 0.4}
+  fletching_kit:
+    name: "Перья для стрел"
+    description: "Дальнее оружие на звёздах стреляет чаще."
+    rarity: RARE
+    category: ACCESSORY
+    hero: silva
+    material: FEATHER
+    shape: ["*X*"]
+    price: 5
+    star-bonus:
+      - {filter: ranged, stat: SPEED, amount: 0.15}
+  bone:
+    name: "Кость"
+    description: "Питомцы на звёздах кусают больнее."
+    rarity: COMMON
+    category: MATERIAL
+    hero: bortnik
+    material: BONE
+    shape: [".*.", "*X*", ".*."]
+    price: 2
+    star-bonus:
+      - {filter: pet, stat: DAMAGE, amount: 2}
+
+  rune_stone:
+    name: "Рунный камень"
+    description: "Копит ману от соседней магии и усиливает её."
+    rarity: EPIC
+    category: MAGIC
+    hero: elma
+    material: LODESTONE
+    shape: [".*.", "*X*", ".*."]
+    price: 9
+    tags: [magic]
+    effects:
+      - {trigger: TIMER, action: MANA, amount: 1, interval: 3, per-star: magic}
+    star-bonus:
+      - {filter: magic, stat: POWER, amount: 0.3}
+  campfire:
+    name: "Костёр"
+    description: "Раздувает огонь соседей."
+    rarity: RARE
+    category: MAGIC
+    hero: elma
+    material: CAMPFIRE
+    shape: ["*XX*"]
+    price: 6
+    tags: [fire]
+    effects:
+      - {trigger: TIMER, action: BURN, amount: 1, interval: 3, per-star: fire}
+    star-bonus:
+      - {filter: fire, stat: POWER, amount: 0.25}
+  glistering_melon:
+    name: "Сверкающий арбуз"
+    rarity: EPIC
+    category: FOOD
+    material: GLISTERING_MELON_SLICE
+    price: 8
+    tags: [food]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 5, interval: 3}
+  phoenix_torch:
+    name: "Факел феникса"
+    description: "Костёр и огненный стержень: пламя, что не гаснет."
+    rarity: LEGENDARY
+    category: WEAPON
+    hero: elma
+    material: TORCH
+    shape: ["*X*", "*X*"]
+    price: 16
+    in-shop: false
+    tags: [magic, fire, ranged]
+    weapon: {damage: [9, 14], cooldown: 2.3, stamina: 0.85, accuracy: 0.8, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: BURN, amount: 3}
+    star-bonus:
+      - {filter: fire, stat: POWER, amount: 0.3}
+
+  honey_cake:
+    name: "Медовый торт"
+    description: "Хлеб и мёд. Еда на звёздах тоже становится лучше."
+    rarity: EPIC
+    category: FOOD
+    hero: bortnik
+    material: CAKE
+    shape: ["*XX*"]
+    price: 9
+    in-shop: false
+    tags: [food]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 6, interval: 4}
+    star-bonus:
+      - {filter: food, stat: POWER, amount: 0.3}
+  honeycomb_shield:
+    name: "Сотовый щит"
+    description: "Кто ударит, того ужалят."
+    rarity: EPIC
+    category: ARMOR
+    hero: bortnik
+    material: HONEYCOMB_BLOCK
+    shape: ["XX", "XX"]
+    price: 10
+    tags: [swarm]
+    effects:
+      - {trigger: START, action: ARMOR, amount: 25}
+      - {trigger: ON_ATTACKED, action: POISON, amount: 1, chance: 0.5}
+
+  fox:
+    name: "Лис"
+    description: "Метко кусает и ускоряется после крита."
+    rarity: EPIC
+    category: PET
+    hero: bortnik
+    material: FOX_SPAWN_EGG
+    shape: ["X", "X"]
+    price: 9
+    tags: [pet, nature]
+    weapon: {damage: [6, 9], cooldown: 1.8, stamina: 0, accuracy: 0.85, crit: 0.15, pet: true}
+    effects:
+      - {trigger: ON_CRIT, action: HASTE, amount: 2}
+  spyglass:
+    name: "Подзорная труба"
+    description: "Оружие на звёздах точнее и чаще критует."
+    rarity: EPIC
+    category: ACCESSORY
+    hero: silva
+    material: SPYGLASS
+    shape: ["*", "X", "*"]
+    price: 8
+    star-bonus:
+      - {filter: weapon, stat: ACCURACY, amount: 0.10}
+      - {filter: weapon, stat: CRIT, amount: 0.08}
+  alpha_wolf:
+    name: "Вожак стаи"
+    description: "Кость и волчонок. Ведёт за собой питомцев на звёздах."
+    rarity: LEGENDARY
+    category: PET
+    hero: bortnik
+    material: WOLF_SPAWN_EGG
+    shape: ["*XX*", "*XX*"]
+    price: 16
+    in-shop: false
+    tags: [pet]
+    weapon: {damage: [10, 14], cooldown: 2.0, stamina: 0, accuracy: 0.85, pet: true}
+    star-bonus:
+      - {filter: pet, stat: DAMAGE, amount: 3}
+
+  armor_stand:
+    name: "Стойка для брони"
+    description: "Чем больше брони вокруг, тем крепче строй."
+    rarity: EPIC
+    category: ARMOR
+    hero: bastion
+    material: ARMOR_STAND
+    shape: ["*X*", "*X*"]
+    price: 10
+    effects:
+      - {trigger: START, action: ARMOR, amount: 12, per-star: armor}
+    star-bonus:
+      - {filter: armor, stat: POWER, amount: 0.25}
+  royal_standard:
+    name: "Королевский штандарт"
+    description: "Знамя и золото. Оружие на звёздах бьёт сильнее и чаще."
+    rarity: LEGENDARY
+    category: ACCESSORY
+    material: YELLOW_BANNER
+    shape: ["*X*", "*X*"]
+    price: 16
+    in-shop: false
+    star-bonus:
+      - {filter: weapon, stat: DAMAGE, amount: 3}
+      - {filter: weapon, stat: SPEED, amount: 0.10}
+  starforged_pickaxe:
+    name: "Звёздная кирка"
+    description: "Чем плотнее рюкзак вокруг, тем сильнее удар."
+    rarity: MYTHIC
+    category: WEAPON
+    hero: bastion
+    material: NETHERITE_PICKAXE
+    shape: ["*X*", "*X*"]
+    price: 24
+    tags: [melee]
+    weapon: {damage: [20, 26], cooldown: 2.6, stamina: 1.25, accuracy: 0.8, crit: 0.10}
+    effects:
+      - {trigger: START, action: EMPOWER, amount: 1, per-star: any}
+    star-bonus:
+      - {filter: weapon, stat: SPEED, amount: 0.10}
+
+  # ------------------------------------------------------------------ профили листа «Оружие»
+  # Урон, КД, выносливость, точность, крит, размер и звёзды — из строки таблицы (по одной на предмет);
+  # название, эффекты, звёздные бонусы и рецепты — свои.
+
+  stone_sword:
+    name: "Каменный меч"
+    description: "Простой и надёжный, иногда вдохновляет на удар посильнее."
+    rarity: COMMON
+    category: WEAPON
+    material: STONE_SWORD
+    shape: ["X", "X"]
+    price: 4
+    tags: [melee]
+    weapon: {damage: [3, 4], cooldown: 2, stamina: 1.0, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: EMPOWER, amount: 1, chance: 0.15}
+
+  woodcutter_axe:
+    name: "Топор лесоруба"
+    rarity: COMMON
+    category: WEAPON
+    hero: bastion
+    material: WOODEN_AXE
+    shape: ["XX", "XX"]
+    price: 4
+    tags: [melee]
+    weapon: {damage: [5, 8], cooldown: 2.6, stamina: 1.45, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: THORNS, amount: 1, chance: 0.3}
+
+  flint_knife:
+    name: "Кремнёвый нож"
+    description: "Рваные раны от него долго не заживают."
+    rarity: RARE
+    category: WEAPON
+    hero: bortnik
+    material: FLINT
+    shape: ["X", "X"]
+    price: 5
+    tags: [melee]
+    weapon: {damage: [4, 7], cooldown: 2.2, stamina: 1.05, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 1, chance: 0.5}
+
+  iron_glaive:
+    name: "Железная глефа"
+    rarity: RARE
+    category: WEAPON
+    hero: bastion
+    material: IRON_HOE
+    shape: ["X", "X", "X"]
+    price: 6
+    tags: [melee]
+    weapon: {damage: [8, 12], cooldown: 2.4, stamina: 1.15, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: DAMAGE, amount: 2, chance: 0.3}
+
+  stormblade:
+    name: "Клинок бури"
+    description: "Каменный меч, закалённый зельем скорости."
+    rarity: EPIC
+    category: WEAPON
+    material: BREEZE_ROD
+    shape: ["X", "X"]
+    price: 9
+    in-shop: false
+    tags: [melee]
+    weapon: {damage: [5, 8], cooldown: 2.2, stamina: 1.05, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: HASTE, amount: 1}
+
+  thorn_cleaver:
+    name: "Терновый тесак"
+    description: "Топор лесоруба, обвитый кактусом."
+    rarity: EPIC
+    category: WEAPON
+    hero: bastion
+    material: IRON_AXE
+    shape: ["X", "X", "X"]
+    price: 9
+    in-shop: false
+    tags: [melee, nature]
+    weapon: {damage: [9, 13], cooldown: 2.6, stamina: 1.35, accuracy: 0.75}
+    effects:
+      - {trigger: START, action: THORNS, amount: 2}
+      - {trigger: ON_HIT, action: THORNS, amount: 1}
+
+  guardian_javelin:
+    name: "Дротик стража"
+    description: "Чем больше брони вокруг, тем крепче строй стража."
+    rarity: UNIQUE
+    category: WEAPON
+    material: LIGHTNING_ROD
+    shape: ["*X*", "*X*", "*X*", "*X*"]
+    price: 10
+    hero: bastion
+    tags: [ranged]
+    weapon: {damage: [5, 12], cooldown: 2.5, stamina: 0.9, accuracy: 0.6, ranged: true}
+    effects:
+      - {trigger: START, action: ARMOR, amount: 4, per-star: armor}
+    star-bonus:
+      - {filter: weapon, stat: DAMAGE, amount: 1}
+
+  champion_halberd:
+    name: "Алебарда чемпиона"
+    description: "Железная глефа с алмазным лезвием."
+    rarity: LEGENDARY
+    category: WEAPON
+    hero: bastion
+    material: DIAMOND_HOE
+    shape: ["X", "X", "X", "X"]
+    price: 15
+    in-shop: false
+    tags: [melee]
+    weapon: {damage: [14, 19], cooldown: 2.5, stamina: 1.15, accuracy: 0.75, crit: 0.05}
+    effects:
+      - {trigger: ON_HIT, action: EMPOWER, amount: 1, chance: 0.3}
+      - {trigger: ON_CRIT, action: STUN, amount: 1}
+
+  titan_greatsword:
+    name: "Меч титана"
+    description: "Алебарда чемпиона и сердце моря. Огромный и медленный."
+    rarity: MYTHIC
+    category: WEAPON
+    hero: bastion
+    material: NETHERITE_SWORD
+    shape: ["XXX", "XXX", "XXX", "XXX"]
+    price: 22
+    in-shop: false
+    tags: [melee]
+    weapon: {damage: [55, 67], cooldown: 3.5, stamina: 1.7, accuracy: 0.75, crit: 0.1}
+    effects:
+      - {trigger: START, action: ARMOR, amount: 30}
+      - {trigger: ON_CRIT, action: STUN, amount: 2}
+
+  ember_wand:
+    name: "Тлеющая палочка"
+    rarity: COMMON
+    category: WEAPON
+    hero: elma
+    material: END_ROD
+    shape: ["X", "X"]
+    price: 4
+    tags: [magic, fire, ranged]
+    weapon: {damage: [4, 6], cooldown: 2.2, stamina: 0.9, accuracy: 0.6, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: BURN, amount: 1, mana: 1}
+
+  magma_staff:
+    name: "Магмовый посох"
+    rarity: RARE
+    category: WEAPON
+    hero: elma
+    material: MAGMA_CREAM
+    shape: ["X", "X", "X"]
+    price: 7
+    tags: [magic, fire, ranged]
+    weapon: {damage: [12, 18], cooldown: 3.1, stamina: 1.35, accuracy: 0.6, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: BURN, amount: 2, mana: 2}
+
+  spark_wand:
+    name: "Жезл искр"
+    description: "Раздувает огонь предметов на звёздах."
+    rarity: UNIQUE
+    category: WEAPON
+    material: REDSTONE_TORCH
+    shape: [".*.", "*X*", "*X*"]
+    price: 10
+    hero: elma
+    tags: [magic, fire, ranged]
+    weapon: {damage: [8, 15], cooldown: 3.2, stamina: 1.3, accuracy: 0.6, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: BURN, amount: 1}
+    star-bonus:
+      - {filter: fire, stat: POWER, amount: 0.2}
+
+  rime_scepter:
+    name: "Скипетр инея"
+    description: "Холод и пламя в одном ударе."
+    rarity: UNIQUE
+    category: WEAPON
+    material: PACKED_ICE
+    shape: ["*X*", "*X*", ".X."]
+    price: 10
+    hero: elma
+    tags: [magic, ice, fire]
+    weapon: {damage: [12, 19], cooldown: 2.7, stamina: 1.35, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: CHILL, amount: 1}
+      - {trigger: ON_HIT, action: BURN, amount: 1}
+    star-bonus:
+      - {filter: magic, stat: POWER, amount: 0.2}
+
+  leaf_blade:
+    name: "Лиственный клинок"
+    description: "Золотой меч и сладкие ягоды. Природа на звёздах сильнее."
+    rarity: EPIC
+    category: WEAPON
+    hero: silva
+    material: OAK_SAPLING
+    shape: ["*X*", ".X."]
+    price: 8
+    in-shop: false
+    tags: [melee, nature]
+    weapon: {damage: [5, 8], cooldown: 2.1, stamina: 1.0, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: HASTE, amount: 1, chance: 0.5}
+    star-bonus:
+      - {filter: nature, stat: POWER, amount: 0.3}
+
+  falcon_bow:
+    name: "Соколиный лук"
+    description: "Дальнее оружие на звёздах чаще критует."
+    rarity: UNIQUE
+    category: WEAPON
+    material: BOW
+    shape: ["*X*", "*X*", "*X."]
+    price: 10
+    hero: silva
+    tags: [ranged, nature]
+    weapon: {damage: [3, 14], cooldown: 3.2, stamina: 1.3, accuracy: 0.6, crit: 0.2, ranged: true}
+    effects:
+      - {trigger: ON_CRIT, action: HASTE, amount: 2}
+    star-bonus:
+      - {filter: ranged, stat: CRIT, amount: 0.05}
+
+  dragon_tooth:
+    name: "Зуб дракона"
+    description: "Лиственный клинок, закалённый в костре."
+    rarity: MYTHIC
+    category: WEAPON
+    hero: silva
+    material: DRAGON_BREATH
+    shape: ["*X*", "*X*"]
+    price: 24
+    in-shop: false
+    tags: [melee, fire]
+    weapon: {damage: [13, 19], cooldown: 2.4, stamina: 1.05, accuracy: 0.75, crit: 0.2}
+    effects:
+      - {trigger: START, action: HASTE, amount: 3}
+      - {trigger: ON_HIT, action: BURN, amount: 2}
+    star-bonus:
+      - {filter: weapon, stat: CRIT, amount: 0.05}
+
+  bumblebee_queen:
+    name: "Шмелиная матка"
+    description: "Питомцы на звёздах кусают чаще."
+    rarity: UNIQUE
+    category: PET
+    material: HONEYCOMB
+    shape: ["*XX*", "*XX*"]
+    price: 10
+    hero: bortnik
+    tags: [pet, swarm]
+    weapon: {damage: [10, 12], cooldown: 3.5, stamina: 0, accuracy: 0.75, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 1}
+    star-bonus:
+      - {filter: pet, stat: SPEED, amount: 0.1}
+
+  firefly:
+    name: "Светлячок"
+    rarity: COMMON
+    category: PET
+    hero: elma
+    material: GLOWSTONE_DUST
+    shape: ["X"]
+    price: 2
+    tags: [pet, magic]
+    weapon: {damage: [2, 4], cooldown: 3.8, stamina: 0, accuracy: 0.7, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: MANA, amount: 1}
+
+  geode_sword:
+    name: "Друзовый меч"
+    description: "Железный меч с рунным камнем. Копит ману и пьёт жизнь."
+    rarity: MYTHIC
+    category: WEAPON
+    hero: elma
+    material: AMETHYST_CLUSTER
+    shape: ["X", "X", "X"]
+    price: 16
+    in-shop: false
+    tags: [melee, magic]
+    weapon: {damage: [10, 17], cooldown: 2.2, stamina: 0.95, accuracy: 0.75, crit: 0.1}
+    effects:
+      - {trigger: ON_HIT, action: MANA, amount: 2}
+      - {trigger: ON_HIT, action: LIFESTEAL, amount: 1, mana: 4}
+
+  harvest_greataxe:
+    name: "Секира урожая"
+    description: "Лечит за каждую еду на звёздах."
+    rarity: LEGENDARY
+    category: WEAPON
+    hero: bortnik
+    material: GOLDEN_AXE
+    shape: ["*XXX.", "*XXX*", ".XXX."]
+    price: 9
+    tags: [melee]
+    weapon: {damage: [16, 21], cooldown: 2.6, stamina: 1.3, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: HEAL, amount: 2, per-star: food}
+
+  butcher_cleaver:
+    name: "Мясницкий тесак"
+    rarity: LEGENDARY
+    category: WEAPON
+    hero: bortnik
+    material: DIAMOND_AXE
+    shape: ["XX", "XX", "XX"]
+    price: 11
+    tags: [melee]
+    weapon: {damage: [22, 28], cooldown: 3.2, stamina: 1.6, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 2}
+
+  deep_pick:
+    name: "Кирка глубин"
+    description: "Выкована в самых глубоких шахтах."
+    rarity: LEGENDARY
+    category: WEAPON
+    hero: bastion
+    material: DIAMOND_PICKAXE
+    shape: ["XXX", "XXX", "XXX"]
+    price: 20
+    tags: [melee]
+    weapon: {damage: [22, 34], cooldown: 2.8, stamina: 1.4, accuracy: 0.75}
+    effects:
+      - {trigger: ON_HIT, action: HASTE, amount: 1}
+      - {trigger: ON_HIT, action: STUN, amount: 1, chance: 0.1}
+
+  fury_scythe:
+    name: "Коса ярости"
+    description: "Каждый крит возвращает силы."
+    rarity: UNIQUE
+    category: WEAPON
+    material: NETHERITE_HOE
+    shape: ["XX", "XX", "XX"]
+    price: 10
+    tags: [melee]
+    weapon: {damage: [8, 12], cooldown: 2.4, stamina: 1.1, accuracy: 0.75, crit: 0.25}
+    effects:
+      - {trigger: ON_CRIT, action: HEAL, amount: 10}
+      - {trigger: ON_HIT, action: EMPOWER, amount: 1, chance: 0.2}
+
+  # ------------------------------------------------------------------ предметы героев (ноябрь 2026)
+  # Бастион: броня, блок, шипы, тяжёлое ближнее оружие
+  flail:
+    name: "Цеп"
+    description: "Каждый удар наращивает броню."
+    rarity: COMMON
+    category: WEAPON
+    material: CHAIN
+    shape: ["X", "X"]
+    price: 4
+    hero: bastion
+    tags: [melee]
+    weapon: {damage: [4, 7], cooldown: 2.2, stamina: 1.1, accuracy: 0.8}
+    effects:
+      - {trigger: ON_HIT, action: ARMOR, amount: 1}
+  knight_helm:
+    name: "Рыцарский шлем"
+    description: "Крепкий шлем: броня и шанс отвести удар."
+    rarity: RARE
+    category: ARMOR
+    material: IRON_HELMET
+    price: 6
+    hero: bastion
+    effects:
+      - {trigger: START, action: ARMOR, amount: 18}
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 2, chance: 0.3}
+  spiked_pauldron:
+    name: "Шипастый наплечник"
+    description: "Шипы растут, пока по вам бьют."
+    rarity: RARE
+    category: ARMOR
+    material: CHAINMAIL_HELMET
+    price: 6
+    hero: bastion
+    effects:
+      - {trigger: START, action: THORNS, amount: 2}
+      - {trigger: ON_ATTACKED, action: THORNS, amount: 1, chance: 0.25}
+  plate_greaves:
+    name: "Латные поножи"
+    rarity: EPIC
+    category: ARMOR
+    material: IRON_LEGGINGS
+    shape: ["X", "X"]
+    price: 9
+    hero: bastion
+    effects:
+      - {trigger: START, action: ARMOR, amount: 35}
+      - {trigger: START, action: THORNS, amount: 1}
+  war_pick:
+    name: "Клевец"
+    description: "Пробивает латы и иногда оглушает."
+    rarity: EPIC
+    category: WEAPON
+    material: IRON_PICKAXE
+    shape: ["X", "X", "X"]
+    price: 10
+    hero: bastion
+    tags: [melee]
+    weapon: {damage: [10, 14], cooldown: 2.5, stamina: 1.15, accuracy: 0.8}
+    effects:
+      - {trigger: ON_HIT, action: STUN, amount: 1, chance: 0.15}
+      - {trigger: ON_HIT, action: ARMOR, amount: 2}
+  field_anvil:
+    name: "Походная наковальня"
+    description: "Правит оружие на соседних звёздных клетках."
+    rarity: EPIC
+    category: ACCESSORY
+    material: ANVIL
+    shape: ["*X*"]
+    price: 9
+    hero: bastion
+    effects:
+      - {trigger: START, action: ARMOR, amount: 10}
+    star-bonus:
+      - {filter: weapon, stat: DAMAGE, amount: 2}
+  netherite_plate:
+    name: "Незеритовые латы"
+    rarity: LEGENDARY
+    category: ARMOR
+    material: NETHERITE_CHESTPLATE
+    shape: ["XX", "XX"]
+    price: 16
+    hero: bastion
+    effects:
+      - {trigger: START, action: ARMOR, amount: 60}
+      - {trigger: START, action: THORNS, amount: 2}
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 4, chance: 0.4}
+  morning_star:
+    name: "Утренняя звезда"
+    description: "Цеп с окованным шаром: броня и шипы с каждым ударом."
+    rarity: EPIC
+    category: WEAPON
+    material: HEAVY_CORE
+    shape: ["X", "X"]
+    price: 9
+    hero: bastion
+    in-shop: false
+    tags: [melee]
+    weapon: {damage: [8, 12], cooldown: 2.2, stamina: 1.05, accuracy: 0.8}
+    effects:
+      - {trigger: ON_HIT, action: ARMOR, amount: 2}
+      - {trigger: ON_HIT, action: THORNS, amount: 1, chance: 0.3}
+  paladin_armor:
+    name: "Доспех паладина"
+    description: "Броня, шипы и лечение весь бой."
+    rarity: LEGENDARY
+    category: ARMOR
+    material: GOLDEN_CHESTPLATE
+    shape: ["XX", "XX"]
+    price: 16
+    hero: bastion
+    in-shop: false
+    effects:
+      - {trigger: START, action: ARMOR, amount: 45}
+      - {trigger: START, action: THORNS, amount: 2}
+      - {trigger: TIMER, action: HEAL, amount: 4, interval: 4}
+  fortress_gate:
+    name: "Крепостные ворота"
+    description: "Щит размером с ворота: за ним не страшен никакой натиск."
+    rarity: MYTHIC
+    category: ARMOR
+    material: IRON_DOOR
+    shape: ["XX", "XX"]
+    price: 22
+    hero: bastion
+    in-shop: false
+    effects:
+      - {trigger: START, action: ARMOR, amount: 70}
+      - {trigger: START, action: THORNS, amount: 4}
+      - {trigger: ON_ATTACKED, action: BLOCK, amount: 8, chance: 0.5}
+
+  # Эльма: мана, огонь и лёд
+  mana_potion:
+    name: "Зелье маны"
+    rarity: COMMON
+    category: POTION
+    material: EXPERIENCE_BOTTLE
+    price: 3
+    hero: elma
+    tags: [magic]
+    effects:
+      - {trigger: START, action: MANA, amount: 8}
+      - {trigger: TIMER, action: MANA, amount: 1, interval: 4}
+  frost_shards:
+    name: "Ледяные осколки"
+    rarity: COMMON
+    category: MAGIC
+    material: PRISMARINE_CRYSTALS
+    price: 3
+    hero: elma
+    tags: [magic, ice]
+    effects:
+      - {trigger: TIMER, action: CHILL, amount: 2, interval: 4, mana: 1}
+  spellbook:
+    name: "Книга заклинаний"
+    description: "Копит ману и усиливает удары."
+    rarity: RARE
+    category: MAGIC
+    material: ENCHANTED_BOOK
+    price: 6
+    hero: elma
+    tags: [magic]
+    effects:
+      - {trigger: TIMER, action: MANA, amount: 2, interval: 3}
+      - {trigger: START, action: EMPOWER, amount: 1}
+  lava_flask:
+    name: "Ведро лавы"
+    rarity: RARE
+    category: MAGIC
+    material: LAVA_BUCKET
+    price: 6
+    hero: elma
+    tags: [fire]
+    effects:
+      - {trigger: TIMER, action: BURN, amount: 2, interval: 4, mana: 2}
+  ice_spear:
+    name: "Ледяное копьё"
+    description: "Замедляет и иногда сковывает врага."
+    rarity: EPIC
+    category: WEAPON
+    material: PRISMARINE_SHARD
+    shape: ["X", "X", "X"]
+    price: 11
+    hero: elma
+    tags: [magic, ice, ranged]
+    weapon: {damage: [9, 13], cooldown: 2.4, stamina: 0.9, accuracy: 0.8, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: CHILL, amount: 2, mana: 2}
+      - {trigger: ON_HIT, action: STUN, amount: 1, chance: 0.1}
+  elemental_orb:
+    name: "Сфера стихий"
+    description: "Жжёт и морозит врага, усиливает магию на звёздных клетках."
+    rarity: LEGENDARY
+    category: MAGIC
+    material: END_CRYSTAL
+    shape: ["*X*"]
+    price: 15
+    hero: elma
+    tags: [magic, fire, ice]
+    effects:
+      - {trigger: TIMER, action: BURN, amount: 2, interval: 3, mana: 3}
+      - {trigger: TIMER, action: CHILL, amount: 1, interval: 3}
+    star-bonus:
+      - {filter: magic, stat: POWER, amount: 0.25}
+  inferno_tome:
+    name: "Пылающий фолиант"
+    rarity: LEGENDARY
+    category: MAGIC
+    material: KNOWLEDGE_BOOK
+    price: 16
+    hero: elma
+    in-shop: false
+    tags: [magic, fire]
+    effects:
+      - {trigger: TIMER, action: BURN, amount: 3, interval: 3, mana: 2}
+      - {trigger: TIMER, action: MANA, amount: 2, interval: 3}
+  frostfire_torch:
+    name: "Факел ледяного пламени"
+    description: "Синее пламя: и жжёт, и морозит."
+    rarity: MYTHIC
+    category: WEAPON
+    material: SOUL_TORCH
+    shape: ["X", "X", "X"]
+    price: 22
+    hero: elma
+    in-shop: false
+    tags: [magic, ice, fire, ranged]
+    weapon: {damage: [15, 21], cooldown: 2.2, stamina: 0.75, accuracy: 0.85, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: CHILL, amount: 3, mana: 2}
+      - {trigger: ON_HIT, action: BURN, amount: 2, mana: 2}
+
+  # Бортник: питомцы, яд и мёд
+  cat_pet:
+    name: "Пасечный кот"
+    rarity: COMMON
+    category: PET
+    material: CAT_SPAWN_EGG
+    price: 4
+    hero: bortnik
+    tags: [pet]
+    weapon: {damage: [3, 5], cooldown: 1.7, stamina: 0, accuracy: 0.85, crit: 0.1, pet: true}
+    effects:
+      - {trigger: ON_CRIT, action: HASTE, amount: 1}
+  spider_pet:
+    name: "Паучок-прядильщик"
+    description: "Травит и опутывает паутиной."
+    rarity: RARE
+    category: PET
+    material: SPIDER_SPAWN_EGG
+    price: 6
+    hero: bortnik
+    tags: [pet]
+    weapon: {damage: [3, 5], cooldown: 1.8, stamina: 0, accuracy: 0.85, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 1}
+      - {trigger: ON_HIT, action: CHILL, amount: 1, chance: 0.3}
+  royal_jelly:
+    name: "Маточное молочко"
+    description: "Лечит и ускоряет питомцев на звёздных клетках."
+    rarity: RARE
+    category: FOOD
+    material: MILK_BUCKET
+    shape: ["*X*"]
+    price: 5
+    hero: bortnik
+    tags: [food]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 2, interval: 4}
+    star-bonus:
+      - {filter: pet, stat: SPEED, amount: 0.15}
+  smoker:
+    name: "Дымарь"
+    description: "Едкий дым травит и замедляет врага."
+    rarity: RARE
+    category: ACCESSORY
+    material: SMOKER
+    price: 6
+    hero: bortnik
+    effects:
+      - {trigger: TIMER, action: POISON, amount: 1, interval: 3}
+      - {trigger: TIMER, action: CHILL, amount: 1, interval: 3}
+  frog_pet:
+    name: "Болотная жаба"
+    rarity: EPIC
+    category: PET
+    material: FROG_SPAWN_EGG
+    shape: ["X", "X"]
+    price: 9
+    hero: bortnik
+    tags: [pet, nature]
+    weapon: {damage: [5, 8], cooldown: 2.0, stamina: 0, accuracy: 0.85, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 2, chance: 0.5}
+  bear_cub:
+    name: "Медвежонок"
+    description: "Тяжёлая лапа оглушает, густая шерсть даёт броню."
+    rarity: LEGENDARY
+    category: PET
+    material: POLAR_BEAR_SPAWN_EGG
+    shape: ["XX", "XX"]
+    price: 15
+    hero: bortnik
+    tags: [pet]
+    weapon: {damage: [10, 15], cooldown: 2.4, stamina: 0, accuracy: 0.85, pet: true}
+    effects:
+      - {trigger: START, action: ARMOR, amount: 10}
+      - {trigger: ON_HIT, action: STUN, amount: 1, chance: 0.15}
+  black_widow:
+    name: "Чёрная вдова"
+    rarity: LEGENDARY
+    category: PET
+    material: CAVE_SPIDER_SPAWN_EGG
+    price: 15
+    hero: bortnik
+    in-shop: false
+    tags: [pet]
+    weapon: {damage: [6, 9], cooldown: 1.5, stamina: 0, accuracy: 0.85, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 2}
+      - {trigger: ON_HIT, action: CHILL, amount: 1, chance: 0.5}
+  royal_hive:
+    name: "Королевский улей"
+    description: "Целая армия пчёл: быстрые укусы и яд."
+    rarity: MYTHIC
+    category: PET
+    material: BEE_NEST
+    shape: ["XX", "XX"]
+    price: 22
+    hero: bortnik
+    in-shop: false
+    tags: [pet, swarm]
+    weapon: {damage: [8, 11], cooldown: 1.2, stamina: 0, accuracy: 0.85, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: POISON, amount: 2}
+      - {trigger: START, action: THORNS, amount: 1}
+
+  # Сильва: дальний бой, криты, природа
+  wind_charge:
+    name: "Заряд ветра"
+    rarity: COMMON
+    category: WEAPON
+    material: WIND_CHARGE
+    price: 3
+    hero: silva
+    tags: [ranged, nature]
+    weapon: {damage: [2, 4], cooldown: 1.2, stamina: 0.4, accuracy: 0.85, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: HASTE, amount: 1, chance: 0.3}
+  arrow_bundle:
+    name: "Пучок стрел"
+    description: "Дальнее оружие на звёздной клетке бьёт сильнее."
+    rarity: COMMON
+    category: ACCESSORY
+    material: ARROW
+    shape: ["*X"]
+    price: 3
+    hero: silva
+    star-bonus:
+      - {filter: ranged, stat: DAMAGE, amount: 1}
+  cooked_rabbit:
+    name: "Жареный кролик"
+    rarity: COMMON
+    category: FOOD
+    material: COOKED_RABBIT
+    price: 2
+    hero: silva
+    tags: [food, nature]
+    effects:
+      - {trigger: START, action: HASTE, amount: 1}
+      - {trigger: START, action: STAMINA, amount: 2}
+      - {trigger: TIMER, action: HEAL, amount: 2, interval: 4}
+  tipped_arrows:
+    name: "Отравленные стрелы"
+    rarity: RARE
+    category: ACCESSORY
+    material: TIPPED_ARROW
+    shape: ["*X*"]
+    price: 5
+    hero: silva
+    effects:
+      - {trigger: TIMER, action: POISON, amount: 1, interval: 4}
+    star-bonus:
+      - {filter: ranged, stat: DAMAGE, amount: 1}
+  hunting_net:
+    name: "Ловчая сеть"
+    description: "В начале боя опутывает врага."
+    rarity: RARE
+    category: ACCESSORY
+    material: COBWEB
+    price: 6
+    hero: silva
+    tags: [nature]
+    effects:
+      - {trigger: START, action: STUN, amount: 1}
+      - {trigger: TIMER, action: CHILL, amount: 1, interval: 5}
+  hunting_bird:
+    name: "Ловчая птица"
+    rarity: RARE
+    category: PET
+    material: PARROT_SPAWN_EGG
+    price: 6
+    hero: silva
+    tags: [pet, nature]
+    weapon: {damage: [3, 6], cooldown: 2.0, stamina: 0, accuracy: 0.85, crit: 0.2, pet: true}
+    effects:
+      - {trigger: ON_CRIT, action: HASTE, amount: 1}
+  signal_rocket:
+    name: "Сигнальная ракета"
+    description: "Крит поджигает цель."
+    rarity: RARE
+    category: WEAPON
+    material: FIREWORK_ROCKET
+    shape: ["X", "X"]
+    price: 6
+    hero: silva
+    tags: [ranged]
+    weapon: {damage: [7, 11], cooldown: 2.8, stamina: 1.2, accuracy: 0.8, crit: 0.1, ranged: true}
+    effects:
+      - {trigger: ON_CRIT, action: BURN, amount: 2}
+  harpoon:
+    name: "Гарпун"
+    description: "Цепляет и замедляет, крит оглушает."
+    rarity: LEGENDARY
+    category: WEAPON
+    material: FISHING_ROD
+    shape: ["X", "X", "X"]
+    price: 15
+    hero: silva
+    tags: [ranged]
+    weapon: {damage: [14, 19], cooldown: 2.5, stamina: 0.9, accuracy: 0.8, crit: 0.15, ranged: true}
+    effects:
+      - {trigger: ON_HIT, action: CHILL, amount: 1}
+      - {trigger: ON_CRIT, action: STUN, amount: 1}
+  gale_crossbow:
+    name: "Штормовой арбалет"
+    rarity: LEGENDARY
+    category: WEAPON
+    material: CROSSBOW
+    shape: ["XX"]
+    price: 16
+    hero: silva
+    in-shop: false
+    tags: [ranged]
+    weapon: {damage: [14, 20], cooldown: 2.2, stamina: 0.8, accuracy: 0.85, crit: 0.15, ranged: true}
+    effects:
+      - {trigger: ON_CRIT, action: HASTE, amount: 2}
+      - {trigger: ON_HIT, action: DAMAGE, amount: 3, chance: 0.3}
+  huntress_arrows:
+    name: "Стрелы охотницы"
+    rarity: EPIC
+    category: ACCESSORY
+    material: SPECTRAL_ARROW
+    shape: [".*.", "*X*", ".*."]
+    price: 10
+    hero: silva
+    in-shop: false
+    star-bonus:
+      - {filter: ranged, stat: DAMAGE, amount: 2}
+      - {filter: ranged, stat: CRIT, amount: 0.05}
+
+  # Общие предметы
+  belt_pouch:
+    name: "Поясная сумка"
+    rarity: COMMON
+    category: BAG
+    material: YELLOW_BUNDLE
+    shape: ["XXX"]
+    price: 3
+  baked_potato:
+    name: "Печёная картошка"
+    rarity: COMMON
+    category: FOOD
+    material: BAKED_POTATO
+    price: 2
+    tags: [food]
+    effects:
+      - {trigger: START, action: ARMOR, amount: 3}
+      - {trigger: TIMER, action: HEAL, amount: 2, interval: 4}
+  leather_boots:
+    name: "Кожаные сапоги"
+    rarity: COMMON
+    category: ARMOR
+    material: LEATHER_BOOTS
+    price: 3
+    effects:
+      - {trigger: START, action: ARMOR, amount: 6}
+      - {trigger: START, action: HASTE, amount: 2}
+  pumpkin_pie:
+    name: "Тыквенный пирог"
+    rarity: RARE
+    category: FOOD
+    material: PUMPKIN_PIE
+    price: 5
+    tags: [food]
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 4, interval: 4}
+      - {trigger: TIMER, action: STAMINA, amount: 1, interval: 4}
+  compass:
+    name: "Компас"
+    description: "Оружие на звёздных клетках точнее."
+    rarity: RARE
+    category: ACCESSORY
+    material: COMPASS
+    shape: ["*X*"]
+    price: 5
+    star-bonus:
+      - {filter: weapon, stat: ACCURACY, amount: 0.08}
+  harvest_feast:
+    name: "Праздничный ужин"
+    description: "Сытный ужин: броня в начале боя и лечение весь бой."
+    rarity: EPIC
+    category: FOOD
+    material: RABBIT_STEW
+    price: 9
+    in-shop: false
+    tags: [food]
+    effects:
+      - {trigger: START, action: ARMOR, amount: 8}
+      - {trigger: TIMER, action: HEAL, amount: 5, interval: 4}
+      - {trigger: TIMER, action: STAMINA, amount: 1, interval: 3}
+
+  # Рыбалка. Снасть нужна в рюкзаке во время боя, еда на ★ служит приманкой.
+  river_rod:
+    name: "Речная удочка"
+    description: "50% на улов после боя. Еда на ★ и промах дают по +25 п.п."
+    rarity: COMMON
+    category: ACCESSORY
+    material: FISHING_ROD
+    price: 4
+    shape: ["X*", "X*"]
+    star-bonus: [{filter: food, stat: POWER, amount: 0.15}]
+  tide_rod:
+    name: "Удочка прилива"
+    description: "75% на улов. Еда на ★ даёт +25 п.п. Чаще ловит угря и ракушку."
+    rarity: RARE
+    category: ACCESSORY
+    material: FISHING_ROD
+    price: 6
+    in-shop: false
+    shape: ["X*", "X*"]
+    star-bonus: [{filter: food, stat: POWER, amount: 0.25}]
+  frost_cod:
+    name: "Инейная треска"
+    rarity: COMMON
+    category: FOOD
+    material: COD
+    tags: [catch, ice]
+    in-shop: false
+    price: 2
+    effects:
+      - {trigger: TIMER, action: CHILL, amount: 1, interval: 4}
+  amber_trout:
+    name: "Янтарная форель"
+    rarity: COMMON
+    category: FOOD
+    material: SALMON
+    tags: [catch, nature]
+    in-shop: false
+    price: 2
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 3, interval: 4}
+      - {trigger: TIMER, action: STAMINA, amount: 1, interval: 6}
+  moon_shell:
+    name: "Лунная ракушка"
+    rarity: RARE
+    category: ACCESSORY
+    material: NAUTILUS_SHELL
+    shape: ["*X*"]
+    tags: [catch]
+    in-shop: false
+    price: 4
+    effects:
+      - {trigger: START, action: ARMOR, amount: 5}
+      - {trigger: START, action: ARMOR, amount: 4, per-star: food}
+  storm_eel:
+    name: "Грозовой угорь"
+    rarity: EPIC
+    category: PET
+    material: TROPICAL_FISH
+    shape: ["XX"]
+    tags: [catch]
+    in-shop: false
+    price: 6
+    weapon: {damage: [3, 7], cooldown: 2.8, stamina: 0, accuracy: 0.9, ranged: true, pet: true}
+    effects:
+      - {trigger: ON_HIT, action: STUN, amount: 0.5, chance: 0.25}
+  fisher_soup:
+    name: "Рыбацкая уха"
+    rarity: RARE
+    category: FOOD
+    material: RABBIT_STEW
+    in-shop: false
+    price: 4
+    effects:
+      - {trigger: TIMER, action: HEAL, amount: 4, interval: 4}
+      - {trigger: TIMER, action: CHILL, amount: 1, interval: 4}
+      - {trigger: TIMER, action: STAMINA, amount: 1, interval: 5}

@@ -1,0 +1,13 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/mark_build_select.png",
+   "ascent": -21,
+   "height": 20,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

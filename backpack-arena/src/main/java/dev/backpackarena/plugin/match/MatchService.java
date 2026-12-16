@@ -1,519 +1,392 @@
 package dev.backpackarena.plugin.match;
 
-import dev.backpackarena.core.bot.BotFactory;
-import dev.backpackarena.core.combat.CombatResult;
-import dev.backpackarena.core.combat.CombatSimulator;
-import dev.backpackarena.core.combat.FighterSpec;
+import dev.backpackarena.core.collection.ArtifactDig;
+import dev.backpackarena.core.collection.ArtifactRules;
 import dev.backpackarena.core.content.GameContent;
-import dev.backpackarena.core.crafting.CraftingEngine;
-import dev.backpackarena.core.economy.EconomyConfig;
-import dev.backpackarena.core.economy.Shop;
-import dev.backpackarena.core.grid.ItemInstance;
+import dev.backpackarena.core.meta.Arenas;
 import dev.backpackarena.core.model.HeroDef;
 import dev.backpackarena.core.model.RelicDef;
+import dev.backpackarena.core.progression.Loadout;
 import dev.backpackarena.core.run.RunState;
 import dev.backpackarena.plugin.BackpackArenaPlugin;
-import dev.backpackarena.plugin.gui.BackpackMenu;
 import dev.backpackarena.plugin.gui.Controls;
 import dev.backpackarena.plugin.gui.HeroMenu;
-import dev.backpackarena.plugin.gui.Menu;
+import dev.backpackarena.plugin.gui.LobbyChoices;
 import dev.backpackarena.plugin.gui.Msg;
-import dev.backpackarena.plugin.gui.RelicMenu;
-import dev.backpackarena.plugin.gui.ShopMenu;
+import dev.backpackarena.plugin.match.journal.CombatJournal;
+import dev.backpackarena.plugin.match.replay.BattleReplayer;
+import dev.backpackarena.plugin.match.stage.MatchStage;
 import dev.backpackarena.plugin.session.InventorySnapshot;
 import dev.backpackarena.plugin.session.PlayerSession;
 import dev.backpackarena.plugin.session.SessionManager;
+import dev.backpackarena.plugin.session.SnapshotStore;
 import dev.backpackarena.plugin.storage.PlayerProfile;
-import net.kyori.adventure.text.format.NamedTextColor;
+import dev.backpackarena.plugin.tutorial.TutorialService;
+import net.kyori.adventure.text.Component;
+import java.io.File;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Random;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * Жизненный цикл матчей: выбор героя → подготовка → бой → награды.
- * Вся логика выполняется в главном потоке сервера.
+ * Жизненный цикл матча: выбор героя → подготовка → бой → итоги → награды. Меню, управление, выборы,
+ * сборки, бой, скорость боя, сцены и награды — в отдельных классах пакета; здесь вход и выход из матча.
+ * Всё выполняется в главном потоке сервера.
  */
 public final class MatchService implements Listener {
 
+    private static final String SNAPSHOTS_FOLDER = "snapshots";
+    private static final String TRAINING_ARENA = "training";
+    /** Награда — только после сыгранного раунда: иначе её фармят, сразу выходя из дуэли со второго аккаунта. */
+    private static final int FIRST_ROUND = 1;
+
     private final BackpackArenaPlugin plugin;
     private final SessionManager sessions;
-    private final Map<UUID, HeroDef> duelQueue = new LinkedHashMap<>();
-    private final List<Match> active = new ArrayList<>();
-    private final Map<Match, BattleReplayer> replays = new HashMap<>();
+    private final SnapshotStore snapshots;
+    private final DuelQueue duelQueue = new DuelQueue();
+    private final MatchRegistry registry = new MatchRegistry();
+    private final MatchStages stages;
+    private final MatchMenus menus;
+    private final MatchControls controls;
+    private final MatchChoices choices;
+    private final MatchBuilds builds;
+    private final BattleSpeedService speed;
+    private final MatchRewards rewards;
+    private final MatchBattles battles;
 
-    public MatchService(BackpackArenaPlugin plugin, SessionManager sessions) {
-        this.plugin = plugin;
-        this.sessions = sessions;
+    public MatchService(@NotNull BackpackArenaPlugin plugin, @NotNull SessionManager sessions) {
+        this.plugin = Objects.requireNonNull(plugin, "plugin");
+        this.sessions = Objects.requireNonNull(sessions, "sessions");
+        this.snapshots = new SnapshotStore(plugin, new File(plugin.getDataFolder(), SNAPSHOTS_FOLDER));
+        this.stages = new MatchStages(plugin);
+        this.menus = new MatchMenus(plugin, sessions);
+        this.controls = new MatchControls(plugin, this, menus);
+        this.choices = new MatchChoices(menus);
+        this.builds = new MatchBuilds(plugin, sessions, menus);
+        this.speed = new BattleSpeedService(plugin, sessions, registry);
+        this.rewards = new MatchRewards(plugin);
+        this.battles = new MatchBattles(plugin, sessions, registry, stages, menus, speed,
+                new RoundResolver(registry), this::settleFinalRound);
+    }
+
+    @NotNull
+    public MatchMenus menus() {
+        return menus;
+    }
+
+    @NotNull
+    public MatchControls controls() {
+        return controls;
+    }
+
+    @NotNull
+    public MatchChoices choices() {
+        return choices;
+    }
+
+    @NotNull
+    public MatchBuilds builds() {
+        return builds;
+    }
+
+    @NotNull
+    public BattleSpeedService speed() {
+        return speed;
+    }
+
+    @NotNull
+    public MatchBattles battles() {
+        return battles;
     }
 
     // ---------------------------------------------------------------- старт
 
-    public void openHeroSelect(Player player, Match.Mode mode) {
+    public void openHeroSelect(@NotNull Player player, @NotNull Match.Mode mode) {
         if (sessions.inMatch(player)) {
             Msg.bad(player, "Вы уже в матче. /ba leave — выйти.");
             return;
         }
-        new HeroMenu(plugin, player, mode).open();
-    }
-
-    public void pickHero(Player player, Match.Mode mode, HeroDef hero) {
-        player.closeInventory();
-        if (sessions.inMatch(player)) {
-            return;
-        }
-        if (mode == Match.Mode.TRAINING) {
-            Match match = new Match(Match.Mode.TRAINING);
-            active.add(match);
-            begin(player, hero, match, arenaSpawn("a"));
-            Msg.good(player, "Тренировка началась! Герой: " + hero.name() + ". Соперник — бот.");
-            openShop(player);
-            return;
-        }
-        // дуэль: ищем ожидающего соперника
-        for (Map.Entry<UUID, HeroDef> waiting : new ArrayList<>(duelQueue.entrySet())) {
-            Player other = Bukkit.getPlayer(waiting.getKey());
-            if (other == null || other.equals(player)) {
-                continue;
-            }
-            duelQueue.remove(waiting.getKey());
-            duelQueue.remove(player.getUniqueId());
-            Match match = new Match(Match.Mode.DUEL);
-            active.add(match);
-            begin(other, waiting.getValue(), match, arenaSpawn("a"));
-            begin(player, hero, match, arenaSpawn("b"));
-            Msg.good(other, "Соперник найден: " + player.getName() + " (" + hero.name() + ")");
-            Msg.good(player, "Соперник найден: " + other.getName() + " (" + waiting.getValue().name() + ")");
-            openShop(other);
-            openShop(player);
-            return;
-        }
-        duelQueue.put(player.getUniqueId(), hero);
-        Msg.info(player, "Вы в очереди дуэлей (" + hero.name() + "). Ждём соперника… /ba leave — отменить.");
-    }
-
-    private void begin(Player player, HeroDef hero, Match match, Location spawn) {
-        InventorySnapshot snapshot = InventorySnapshot.take(player);
-        GameContent content = plugin.content();
-        RunState run = new RunState(player.getName(), hero, content, new Random());
-        PlayerSession session = new PlayerSession(player, run, match, snapshot);
-        match.players().add(session);
-        sessions.put(session);
-        player.getInventory().clear();
-        player.setGameMode(GameMode.ADVENTURE);
-        if (spawn != null) {
-            player.teleport(spawn);
-        }
-        Controls.render(player, session);
-    }
-
-    private Location arenaSpawn(String key) {
-        return plugin.getConfig().getLocation("arena.spawn-" + key);
-    }
-
-    // ---------------------------------------------------------------- меню
-
-    public void openShop(Player player) {
-        PlayerSession s = sessions.get(player);
-        if (s == null || s.inBattle()) {
-            return;
-        }
-        later(() -> {
-            if (!s.relicChoices().isEmpty()) {
-                new RelicMenu(plugin, player, s).open();
-            } else {
-                new ShopMenu(plugin, player, s).open();
-            }
+        plugin.database().loadProfile(player.getUniqueId(), player.getName(), profile -> {
+            if (player.isOnline()) new HeroMenu(plugin, player, mode, profile).open();
         });
     }
 
-    public void openBackpack(Player player) {
-        PlayerSession s = sessions.get(player);
-        if (s == null || s.inBattle()) {
-            return;
-        }
-        if (!s.relicChoices().isEmpty()) {
-            openShop(player);
-            return;
-        }
-        later(() -> new BackpackMenu(plugin, player, s).open());
+    public boolean inQueue(@NotNull Player player) {
+        return duelQueue.contains(player.getUniqueId());
     }
 
-    /** Повторно открывает обязательное меню (например, выбор реликвии) на следующем тике. */
-    public void reopenLater(Player player) {
-        openShop(player);
-    }
-
-    private void later(Runnable r) {
-        Bukkit.getScheduler().runTask(plugin, r);
-    }
-
-    private void refresh(Player player, PlayerSession s) {
-        if (player.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu menu) {
-            menu.render();
-        } else {
-            Controls.render(player, s);
+    /** Прогресс игрока, с которым он входит в матч этим героем. */
+    @NotNull
+    public Loadout loadout(@NotNull PlayerProfile profile, @NotNull HeroDef hero) {
+        GameContent content = plugin.content();
+        ArtifactRules rules = content.collection().getArtifacts();
+        Map<String, Integer> relicLevels = new HashMap<>();
+        for (RelicDef relic : content.relics().values()) {
+            relicLevels.put(relic.id(), ArtifactDig.level(relic, profile.vault(), rules));
         }
+
+        int heroLevel = content.progression().heroLevel(profile.heroXp(hero.id()));
+        int accountLevel = profile.level(
+                plugin.getConfig().getInt(MatchRewards.XP_PER_LEVEL_KEY, MatchRewards.DEFAULT_XP_PER_LEVEL));
+        return new Loadout(heroLevel, profile.itemLevels(), accountLevel,
+                content.arenas().locked(profile.wallet().trophies()),
+                profile.quests().giftLevels(content.quests()), relicLevels);
     }
 
-    // ---------------------------------------------------------------- управление
+    /** Открывает героя за самоцветы (кнопка в меню выбора героя). */
+    public void unlockHero(@NotNull Player player, @NotNull PlayerProfile profile, @NotNull HeroDef hero) {
+        if (profile.hasHero(hero)) return;
 
-    /** Клик по инвентарю игрока: хотбар — кнопки, основные слоты — хранилище. */
-    public void clickPlayerInventory(Player player, PlayerSession s, int slot, InventoryClickEvent event) {
-        if (s == null || s.inBattle()) {
+        if (!profile.unlockHero(hero)) {
+            Msg.bad(player, "Не хватает самоцветов: нужно " + hero.unlockGems() + ", у вас " + profile.gems() + ".");
             return;
         }
-        if (slot < Controls.STORAGE_FIRST_SLOT) {
-            Controls.Control control = Controls.Control.bySlot(slot);
-            if (control != null) {
-                useControl(player, s, control);
-            }
-            return;
-        }
-        int index = slot - Controls.STORAGE_FIRST_SLOT;
-        if (index >= Controls.STORAGE_SLOTS) {
-            return; // слоты брони/второй руки
-        }
-        List<ItemInstance> storage = s.run().storage();
-        if (event.isShiftClick() && index < storage.size()) {
-            sell(player, s, storage.get(index));
-        } else if (s.hand() == null) {
-            if (index < storage.size()) {
-                s.setHand(storage.remove(index));
-            }
-        } else {
-            storage.add(s.hand());
-            s.setHand(null);
-        }
-        Controls.render(player, s);
+        plugin.database().saveProfile(profile);
+        Msg.good(player, "Герой открыт: " + hero.name() + " (−" + hero.unlockGems() + " самоцветов).");
     }
 
-    public void useControl(Player player, PlayerSession s, Controls.Control control) {
-        if (s == null || s.inBattle()) {
-            return;
-        }
-        switch (control) {
-            case HAND -> {
+    public void pickHero(@NotNull Player player, @NotNull Match.Mode mode, @NotNull HeroDef hero) {
+        plugin.database().loadProfile(player.getUniqueId(), player.getName(), profile -> {
+            if (!player.isOnline() || sessions.inMatch(player)) return;
+            if (!profile.hasHero(hero)) {
+                Msg.bad(player, hero.name() + " ещё не открыт: " + hero.unlockGems() + " самоцветов.");
                 return;
             }
-            case ROTATE -> {
-                if (s.hand() == null) {
-                    Msg.bar(player, "Сначала возьмите предмет", NamedTextColor.RED);
-                } else if (!s.hand().rotate()) {
-                    Msg.bar(player, "Этот предмет нельзя поворачивать", NamedTextColor.RED);
-                }
-            }
-            case SELL -> {
-                if (s.hand() == null) {
-                    Msg.bar(player, "Возьмите предмет в руку, чтобы продать", NamedTextColor.RED);
-                } else {
-                    ItemInstance inst = s.hand();
-                    s.setHand(null);
-                    s.run().storage().add(inst);
-                    sell(player, s, inst);
-                }
-            }
-            case SHOP -> {
-                openShop(player);
-                return;
-            }
-            case BACKPACK -> {
-                openBackpack(player);
-                return;
-            }
-            case FIGHT -> {
-                ready(player);
-                return;
-            }
-            case LEAVE -> {
-                if (s.confirmLeave()) {
-                    leave(player);
-                } else {
-                    Msg.bar(player, "Нажмите ещё раз, чтобы выйти из матча", NamedTextColor.YELLOW);
-                }
-                return;
-            }
-        }
-        refresh(player, s);
+            LobbyChoices.rememberHero(plugin, player, hero);
+            start(player, mode, new HeroPick(hero, loadout(profile, hero), arenaOf(profile)));
+        });
     }
 
-    private void sell(Player player, PlayerSession s, ItemInstance inst) {
-        int price = inst.def().sellPrice(s.run().content().economy().sellRatio());
-        Shop.Result r = s.run().shop().sell(inst);
-        if (r == Shop.Result.OK) {
-            Msg.bar(player, "Продано: " + inst.def().name() + " +" + price + " зол.", NamedTextColor.GOLD);
-        } else {
-            Msg.bar(player, r.message(), NamedTextColor.RED);
-        }
+    /** Активные матчи со сценой — для «Смотреть бои». */
+    @NotNull
+    public List<Match> watchable() {
+        return registry.watchable();
     }
 
-    /** Ускоренный крафт из магазина. */
-    public void craftNow(Player player, PlayerSession s) {
-        RunState run = s.run();
-        List<CraftingEngine.Match> matches = CraftingEngine.findMatches(run.grid(), run.content().recipes());
-        if (matches.isEmpty()) {
-            Msg.bar(player, "Нет готовых рецептов: положите ингредиенты рядом в рюкзаке", NamedTextColor.RED);
-            return;
-        }
-        int cost = run.content().economy().craftHammerCost(run.hammerUses());
-        if (!run.spend(cost)) {
-            Msg.bar(player, "Не хватает золота (" + cost + ")", NamedTextColor.RED);
-            return;
-        }
-        run.incrementHammerUses();
-        for (CraftingEngine.Match m : matches) {
-            ItemInstance created = CraftingEngine.apply(run, m);
-            Msg.good(player, "Создано: " + created.def().name());
-        }
+    /** Текущая арена игрока по кубкам: в её стиле строится экран боя. */
+    private String arenaOf(PlayerProfile profile) {
+        Arenas arenas = plugin.content().arenas();
+        if (arenas.list().isEmpty()) return TRAINING_ARENA;
+
+        return arenas.list().get(arenas.current(profile.wallet().trophies())).id();
     }
 
-    public void chooseRelic(Player player, PlayerSession s, RelicDef relic) {
-        s.run().relics().add(relic);
-        s.setRelicChoices(List.of());
-        Msg.good(player, "Реликвия получена: " + relic.name() + " — " + relic.description());
-        openShop(player);
-    }
-
-    // ---------------------------------------------------------------- бой
-
-    public void ready(Player player) {
-        PlayerSession s = sessions.get(player);
-        if (s == null || s.inBattle() || s.ready()) {
-            return;
-        }
-        if (!s.relicChoices().isEmpty()) {
-            openShop(player);
-            return;
-        }
-        s.stashHand();
-        s.setReady(true);
+    private void start(Player player, Match.Mode mode, HeroPick pick) {
+        if (sessions.inMatch(player) || !player.isOnline()) return;
         player.closeInventory();
-        Match match = s.match();
-        if (match.mode() == Match.Mode.TRAINING || match.allReady()) {
-            startBattle(match);
-        } else {
-            Controls.render(player, s);
-            Msg.info(player, "Вы готовы. Ждём соперника…");
-            PlayerSession other = match.opponentOf(s);
-            if (other != null && other.player() != null) {
-                Msg.info(other.player(), player.getName() + " готов к бою.");
-            }
-        }
-    }
 
-    private void startBattle(Match match) {
-        long seed = ThreadLocalRandom.current().nextLong();
-        PlayerSession first = match.players().get(0);
-        RunState run = first.run();
-        FighterSpec a = FighterSpec.of(run);
-        FighterSpec b;
-        if (match.mode() == Match.Mode.TRAINING) {
-            b = FighterSpec.of(BotFactory.create(run.content(), run.round(), seed ^ 0x5DEECE66DL));
-        } else {
-            b = FighterSpec.of(match.players().get(1).run());
-        }
-        CombatResult result = CombatSimulator.simulate(a, b, run.content().combat(), seed);
-
-        List<BattleReplayer.Viewer> viewers = new ArrayList<>();
-        for (int i = 0; i < match.players().size(); i++) {
-            PlayerSession s = match.players().get(i);
-            s.setInBattle(true);
-            Player p = s.player();
-            if (p != null) {
-                p.closeInventory();
-                FighterSpec enemy = i == 0 ? b : a;
-                Msg.info(p, "Раунд " + s.run().round() + ": против " + enemy.name()
-                        + " (" + enemy.hero().name() + ", предметов: " + enemy.items().size() + ")");
-            }
-            viewers.add(new BattleReplayer.Viewer(s.uuid(), i));
-        }
-        BattleReplayer replayer = new BattleReplayer(result, viewers,
-                plugin.getConfig().getDouble("replay-speed", 1.5),
-                () -> afterBattle(match, result));
-        replays.put(match, replayer);
-        replayer.start(plugin, plugin.getConfig().getLong("battle-start-delay", 30));
-    }
-
-    private void afterBattle(Match match, CombatResult result) {
-        replays.remove(match);
-        if (match.ended()) {
+        if (mode == Match.Mode.TRAINING) {
+            startTraining(player, pick);
             return;
         }
-        for (int i = 0; i < match.players().size(); i++) {
-            PlayerSession s = match.players().get(i);
-            RunState run = s.run();
-            RunState.Outcome outcome = result.isDraw() ? RunState.Outcome.DRAW
-                    : result.winner() == i ? RunState.Outcome.WIN : RunState.Outcome.LOSS;
-            List<ItemInstance> crafted = CraftingEngine.craftAll(run);
-            int goldBefore = run.gold();
-            run.finishRound(outcome);
-            s.setInBattle(false);
-            s.setReady(false);
-            Player p = s.player();
-            if (p == null) {
-                continue;
-            }
-            switch (outcome) {
-                case WIN -> Msg.good(p, "Победа! Побед: " + run.wins() + "/" + run.content().economy().winsToFinish());
-                case LOSS -> Msg.bad(p, "Поражение. Осталось жизней: " + run.lives());
-                case DRAW -> Msg.info(p, "Ничья.");
-            }
-            for (ItemInstance c : crafted) {
-                Msg.good(p, "Крафт: " + c.def().name());
-            }
-            if (!run.isFinished()) {
-                Msg.info(p, "Раунд " + run.round() + ": +" + (run.gold() - goldBefore) + " зол. (всего " + run.gold() + ")");
-            }
-        }
-        boolean finished = match.players().stream().anyMatch(s -> s.run().isFinished());
-        if (finished) {
-            endMatch(match, null);
+
+        Optional<DuelQueue.Opponent> opponent = duelQueue.pollOpponent(player.getUniqueId(), mode, this::canPlay);
+        if (opponent.isPresent()) {
+            startDuel(player, pick, opponent.get(), mode);
             return;
         }
-        for (PlayerSession s : match.players()) {
-            if (s.run().isRelicRound()) {
-                s.setRelicChoices(rollRelics(s.run()));
-            }
-            Player p = s.player();
-            if (p != null) {
-                openShop(p);
-            }
-        }
+        duelQueue.join(player.getUniqueId(), pick, mode);
+        Msg.info(player, "Режим «" + mode.displayName() + "». Вы в очереди (" + pick.hero().name() + "). Ждём соперника… /ba leave — отменить.");
     }
 
-    private List<RelicDef> rollRelics(RunState run) {
-        List<RelicDef> pool = new ArrayList<>(run.content().relics().values());
-        pool.removeAll(run.relics());
-        Collections.shuffle(pool, run.random());
-        return List.copyOf(pool.subList(0, Math.min(run.content().economy().relicChoices(), pool.size())));
+    private void startTraining(Player player, HeroPick pick) {
+        // иначе игрок из очереди попадёт ещё и в дуэль, и снимок инвентаря перезапишется кнопками
+        if (duelQueue.leave(player.getUniqueId())) Msg.info(player, "Вы вышли из очереди дуэлей.");
+
+        Match match = new Match(Match.Mode.TRAINING);
+        registry.add(match);
+        join(player, pick, match, true);
+        stages.create(match, List.of(pick.arena()));
+
+        plugin.tutorial().on(player, TutorialService.Trigger.HERO_PICKED);
+        Msg.good(player, "Тренировка началась! Герой: " + pick.hero().name() + ". Соперник — бот.");
+        menus.openFirst(player);
+    }
+
+    private void startDuel(Player player, HeroPick pick, DuelQueue.Opponent opponent, Match.Mode mode) {
+        Player other = Objects.requireNonNull(Bukkit.getPlayer(opponent.player()), "opponent is offline");
+        Match match = new Match(mode);
+        registry.add(match);
+        join(other, opponent.pick(), match, true);
+        join(player, pick, match, false);
+        stages.create(match, List.of(opponent.pick().arena(), pick.arena()));
+
+        Msg.good(other, "Соперник найден: " + player.getName() + " (" + pick.hero().name() + ")");
+        Msg.good(player, "Соперник найден: " + other.getName() + " (" + opponent.pick().hero().name() + ")");
+        menus.openFirst(other);
+        menus.openFirst(player);
+    }
+
+    private boolean canPlay(UUID player) {
+        Player online = Bukkit.getPlayer(player);
+        return online != null && !sessions.inMatch(online);
+    }
+
+    /** Игрок входит в матч: снимок инвентаря (и на диск — на случай падения сервера), кнопки матча. */
+    private void join(Player player, HeroPick pick, Match match, boolean firstSide) {
+        // зритель чужого экрана боя сначала возвращается на место: снимок должен запомнить его, а не камеру
+        plugin.scenes().unwatch(player);
+        InventorySnapshot snapshot = InventorySnapshot.take(player);
+        RunState run = new RunState(player.getName(), pick.hero(), plugin.content(), new Random(), pick.loadout());
+        if (match.mode() == Match.Mode.TRAINING) run.shop().offerFishingKit();
+        run.offerGifts(); // первым делом в матче — выбор дара сезона
+
+        PlayerSession session = new PlayerSession(player, run, match, snapshot);
+        match.addPlayer(session);
+        sessions.put(session);
+        snapshots.save(player.getUniqueId(), snapshot);
+
+        player.getInventory().clear();
+        player.setGameMode(GameMode.ADVENTURE);
+        stages.spawn(firstSide).ifPresent(player::teleport);
+        plugin.resourcePack().send(player);
+        Controls.render(player, session);
     }
 
     // ---------------------------------------------------------------- завершение
 
-    public void leave(Player player) {
-        if (duelQueue.remove(player.getUniqueId()) != null) {
+    public void leave(@NotNull Player player) {
+        if (duelQueue.leave(player.getUniqueId())) {
             Msg.info(player, "Вы вышли из очереди.");
             return;
         }
-        PlayerSession s = sessions.get(player);
-        if (s == null) {
+        PlayerSession session = sessions.get(player);
+        if (session == null) {
             Msg.bad(player, "Вы не в матче.");
             return;
         }
-        endMatch(s.match(), s);
+        if (session.match().ended()) dismissFinalResults(session, false);
+        else endMatch(session.match(), session);
     }
 
-    /** @param leaver игрок, покинувший матч досрочно (не получает награду), или null */
-    private void endMatch(Match match, PlayerSession leaver) {
-        if (match.ended()) {
-            return;
-        }
+    /** Последний бой игрока (в этом или прошлом матче, до выхода с сервера). */
+    @NotNull
+    public Optional<CombatJournal.Fight> lastFight(@NotNull UUID player) {
+        return registry.lastFight(player);
+    }
+
+    /** @param leaver игрок, покинувший матч досрочно (без награды), или null */
+    private void endMatch(Match match, @Nullable PlayerSession leaver) {
+        if (match.ended()) return;
+
         match.setEnded();
-        active.remove(match);
-        BattleReplayer replay = replays.remove(match);
-        if (replay != null) {
-            replay.abort();
-        }
-        for (PlayerSession s : match.players()) {
-            sessions.remove(s.uuid());
-            s.stashHand();
-            Player p = s.player();
-            boolean won = isWinner(match, s, leaver);
-            if (s != leaver) {
-                grantRewards(match, s);
-            }
-            if (p != null) {
-                s.snapshot().restore(p);
-                RunState run = s.run();
-                Msg.info(p, "Матч окончен. Победы: " + run.wins() + ", поражения: " + run.losses()
-                        + ", раундов: " + (run.round() - 1) + ".");
-                if (match.mode() == Match.Mode.DUEL) {
-                    if (won) {
-                        Msg.good(p, "Вы выиграли дуэль!");
-                    } else {
-                        Msg.bad(p, "Дуэль проиграна.");
-                    }
-                }
-            }
+        registry.remove(match);
+        registry.finishReplay(match).ifPresent(BattleReplayer::abort);
+        match.stage().ifPresent(MatchStage::remove);
+        closeScenes(match);
+
+        for (PlayerSession session : match.players()) {
+            closeSession(match, session, leaver);
         }
     }
 
-    private boolean isWinner(Match match, PlayerSession s, PlayerSession leaver) {
-        if (leaver != null) {
-            return s != leaver && match.mode() == Match.Mode.DUEL;
-        }
-        RunState run = s.run();
-        if (run.wins() >= run.content().economy().winsToFinish()) {
-            return true;
-        }
-        PlayerSession other = match.opponentOf(s);
-        return other != null && run.lives() > 0 && other.run().lives() <= 0;
+    public void leaveRoundView(PlayerSession session) {
+        if (session.scene() != null) plugin.scenes().leaveResults(session.scene());
+        if (session.match().mode() == Match.Mode.TRAINING) stages.showBot(session.match());
     }
 
-    private void grantRewards(Match match, PlayerSession s) {
-        RunState run = s.run();
-        if (!run.markRewarded()) {
-            return;
-        }
-        EconomyConfig.Rewards r = run.content().economy().rewards();
-        int xp = r.xpPerMatch() + run.wins() * r.xpPerWin();
-        // бонус только за полный забег: победа из-за выхода соперника его не даёт
-        int gems = run.wins() * r.gemsPerWin()
-                + (run.wins() >= run.content().economy().winsToFinish() ? r.gemsForFullRun() : 0);
-        plugin.database().loadProfile(s.uuid(), s.name(), profile -> {
-            profile.recordMatch(run.wins(), run.losses(), xp, gems);
-            plugin.database().saveMatch(profile, match.id(), run.hero().id(), match.mode().name(),
-                    run.wins(), run.losses(), run.round() - 1, xp, gems);
-            Player p = s.player();
-            if (p != null) {
-                Msg.good(p, "Награда: +" + xp + " опыта, +" + gems + " самоцветов. Уровень: "
-                        + profile.level(plugin.getConfig().getInt("xp-per-level", 100)));
-            }
-        });
+    private void settleFinalRound(Match match) {
+        match.setEnded();
+        match.players().forEach(session -> rewards.grant(match, session));
     }
 
-    public void showStats(Player player) {
-        plugin.database().loadProfile(player.getUniqueId(), player.getName(), (PlayerProfile p) -> {
-            int perLevel = plugin.getConfig().getInt("xp-per-level", 100);
-            Msg.info(player, "Уровень " + p.level(perLevel) + " (" + p.xp() + " опыта) · самоцветы: " + p.gems());
-            Msg.info(player, "Матчей: " + p.matches() + " · побед в раундах: " + p.wins()
-                    + " · поражений: " + p.losses() + " · лучший забег: " + p.bestWins());
-        });
+    public void dismissFinalResults(PlayerSession session, boolean showSummary) {
+        Match match = session.match();
+        if (!match.ended() || sessions.get(session.uuid()) != session) return;
+        if (session.scene() != null) {
+            plugin.scenes().close(session.scene());
+            session.setScene(null);
+        }
+        closeSession(match, session, null);
+        if (match.players().stream().noneMatch(s -> sessions.get(s.uuid()) == s)) {
+            registry.remove(match);
+            match.stage().ifPresent(MatchStage::remove);
+        }
+        Player player = session.player();
+        if (showSummary && player != null) {
+            var run = session.run();
+            var text = Component.text("Итоги забега\n\n" + run.hero().name() + "\n" + match.mode().displayName()
+                    + "\n\nРаундов: " + (run.round() - 1) + "\nПобед: " + run.wins() + "\nПоражений: " + run.losses());
+            var summary = new dev.backpackarena.results.RunSummary(run.hero().name(), match.mode().displayName(),
+                    run.round() - 1, run.wins(), run.losses());
+            player.openBook(net.kyori.adventure.inventory.Book.book(Component.text("Итоги забега"), Component.text("Арена"),
+                    text.insertion(dev.backpackarena.results.RunSummary.MARKER + new com.google.gson.Gson().toJson(summary))));
+        }
+    }
+
+    private void closeSession(Match match, PlayerSession session, @Nullable PlayerSession leaver) {
+        sessions.remove(session.uuid());
+        session.stashHand();
+        boolean won = MatchRewards.isWinner(match, session, leaver);
+        if (session != leaver && session.run().round() > FIRST_ROUND) rewards.grant(match, session);
+
+        Player player = session.player();
+        if (player == null) return;
+
+        plugin.tutorial().matchClosed(player);
+        session.snapshot().restore(player);
+        snapshots.delete(session.uuid());
+        plugin.lobby().give(player);
+        announceEnd(player, match, session.run(), won);
+    }
+
+    private static void announceEnd(Player player, Match match, RunState run, boolean won) {
+        Msg.info(player, "Матч окончен. Победы: " + run.wins() + ", поражения: " + run.losses()
+                + ", раундов: " + (run.round() - 1) + ".");
+        if (match.mode() == Match.Mode.TRAINING) return;
+
+        if (won) {
+            Msg.good(player, "Вы выиграли дуэль!");
+        } else {
+            Msg.bad(player, "Дуэль проиграна.");
+        }
+    }
+
+    /** Экраны боя закрываются до возврата вещей: снимок вернёт игрока туда, откуда он пришёл. */
+    private void closeScenes(Match match) {
+        for (PlayerSession session : match.players()) {
+            if (session.scene() == null) continue;
+
+            plugin.scenes().close(session.scene());
+            session.setScene(null);
+        }
     }
 
     /** Остановка сервера: всем вернуть инвентари, награды не выдаются. */
     public void shutdown() {
-        for (BattleReplayer r : new ArrayList<>(replays.values())) {
-            r.abort();
+        List<Match> matches = registry.active();
+        registry.abortAll();
+        for (Match match : matches) {
+            match.setEnded();
+            match.stage().ifPresent(MatchStage::remove);
+            closeScenes(match);
+            match.players().stream().filter(s -> sessions.get(s.uuid()) == s).forEach(this::returnInventory);
         }
-        replays.clear();
-        for (Match m : new ArrayList<>(active)) {
-            m.setEnded();
-            for (PlayerSession s : m.players()) {
-                Player p = s.player();
-                if (p != null) {
-                    s.snapshot().restore(p);
-                }
-                sessions.remove(s.uuid());
-            }
-        }
-        active.clear();
         duelQueue.clear();
+        snapshots.close();
+    }
+
+    private void returnInventory(PlayerSession session) {
+        Player player = session.player();
+        if (player != null) {
+            session.snapshot().restore(player);
+            snapshots.delete(session.uuid());
+        }
+        sessions.remove(session.uuid());
     }
 
     // ---------------------------------------------------------------- события
@@ -521,16 +394,37 @@ public final class MatchService implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
-        duelQueue.remove(player.getUniqueId());
-        PlayerSession s = sessions.get(player);
-        if (s != null) {
-            endMatch(s.match(), s);
-        }
+        duelQueue.leave(player.getUniqueId());
+        registry.forget(player.getUniqueId());
+
+        PlayerSession session = sessions.get(player);
+        if (session != null && session.match().ended()) dismissFinalResults(session, false);
+        else if (session != null) endMatch(session.match(), session);
+        plugin.database().forget(player.getUniqueId());
     }
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        Player p = event.getPlayer();
-        plugin.database().loadProfile(p.getUniqueId(), p.getName(), profile -> profile.setName(p.getName()));
+        Player player = event.getPlayer();
+        // сервер упал посреди матча: возвращаем вещи, сохранённые на диск при входе в матч
+        InventorySnapshot lost = snapshots.load(player.getUniqueId());
+        if (lost != null && !sessions.inMatch(player)) {
+            lost.restore(player);
+            snapshots.delete(player.getUniqueId());
+            Msg.info(player, "Прошлый матч прервался — ваши вещи возвращены.");
+        }
+        plugin.database().loadProfile(player.getUniqueId(), player.getName(), profile -> profile.setName(player.getName()));
+    }
+
+    /** В матче вещи — это кнопки управления: они не должны выпадать при смерти. */
+    @EventHandler
+    public void onDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        if (sessions.inMatch(player)) {
+            event.setKeepInventory(true);
+            event.getDrops().clear();
+        } else {
+            event.getDrops().removeIf(plugin.lobby()::isLobbyItem);
+        }
     }
 }

@@ -1,0 +1,888 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\uf801": -1,
+        "\uf808": -8,
+        "\uf810": -16,
+        "\uf820": -32,
+        "\uf840": -64,
+        "\uf880": -128
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/main_menu_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/main_menu_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/main_menu_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/main_menu_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/shop_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/shop_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/shop_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/shop_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/relic_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/relic_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/relic_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/relic_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/unique_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/unique_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/unique_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/unique_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/profile.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/catalog.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/upgrade.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/backpack_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue009"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/backpack_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/backpack_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/backpack_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/recipes.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue00a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/builds_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue00b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/builds_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/builds_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/builds_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/play_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue00c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/play_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/play_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/play_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/collections.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue00d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/artifacts.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue00e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/item_card.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue00f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_open_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_open_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_open_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_open_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_locked_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_locked_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_locked_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_0_locked_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_open_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_open_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue127"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_open_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue128"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_open_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue129"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_locked_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_locked_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue12a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_locked_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue12b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_1_locked_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue12c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_open_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_open_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue12d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_open_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue12e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_open_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue12f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_locked_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_locked_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_locked_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue131"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_2_locked_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue132"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_open_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_open_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue133"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_open_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue134"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_open_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_locked_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_locked_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue136"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_locked_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue137"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/hero_3_locked_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/builds_match.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/watch.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue019"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/history.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue01a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/meta_shop.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue028"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/chests.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue01c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/arenas_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue01d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/arenas_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/arenas_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/arenas_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/quests.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue01e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/season.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue01f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/collections_heroes.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/collections_relics.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/leaders.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/achievements.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_loss_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue024"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_loss_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_loss_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_loss_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_draw_0.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue025"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_draw_1.png",
+      "ascent": 13,
+      "height": 111,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_draw_2.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/results_draw_3.png",
+      "ascent": -98,
+      "height": 111,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/gifts.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue026"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/gift_choice.png",
+      "ascent": 13,
+      "height": 222,
+      "chars": [
+        "\ue027"
+      ]
+    }
+  ]
+}

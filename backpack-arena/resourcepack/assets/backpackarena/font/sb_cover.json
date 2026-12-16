@@ -1,0 +1,56 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    "": -1,
+    "": 1,
+    "": -2,
+    "": 2,
+    "": -4,
+    "": 4,
+    "": -8,
+    "": 8,
+    "": -16,
+    "": 16,
+    "": -32,
+    "": 32,
+    "": -64,
+    "": 64,
+    "": -128,
+    "": 128,
+    "": -256,
+    "": 256,
+    "": -512,
+    "": 512
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_cover_0.png",
+   "ascent": -182,
+   "height": 20,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_cover_1.png",
+   "ascent": -182,
+   "height": 20,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_cover_2.png",
+   "ascent": -182,
+   "height": 20,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

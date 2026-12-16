@@ -1,0 +1,229 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://atlas/butcher_cleaver.png" id="1_5i4ln"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgr8a"]
+specular_mode = 2
+albedo_texture = ExtResource("1_5i4ln")
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gxwog"]
+_surfaces = [{
+"aabb": AABB(-0.7, -2, -0.7, 1.4, 4, 1.4),
+"attribute_data": PackedByteArray("MzODOzMzgztmZn48MzODO2ZmfjyZmQ89MzODO5mZDz3NzMA8MzODO5qZDz0zM4M7mpkPPZmZDz3NzMA8mZkPPWZmMD0zM4M7mZlfPTMzgzuZmV89mZkPPWZmMD2ZmQ89MzOAPTMzgzvNzJc9MzODO83Mlz2ZmQ89MzOAPZmZDz0zM6g9MzODO83Mvz0zM4M7zcy/PWZmfjwzM6g9ZmZ+PDMz0D0zM4M7zcznPTMzgzvNzOc9ZmZ+PDMz0D1mZn48"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMzvwAAAEAzMzM/MzMzPwAAAEAzMzM/MzMzPwAAAMAzMzM/MzMzvwAAAMAzMzM/MzMzPwAAAEAzMzO/MzMzvwAAAEAzMzO/MzMzvwAAAMAzMzO/MzMzPwAAAMAzMzO/MzMzvwAAAEAzMzO/MzMzvwAAAEAzMzM/MzMzvwAAAMAzMzM/MzMzvwAAAMAzMzO/MzMzPwAAAEAzMzM/MzMzPwAAAEAzMzO/MzMzPwAAAMAzMzO/MzMzPwAAAMAzMzM/MzMzvwAAAEAzMzO/MzMzPwAAAEAzMzO/MzMzPwAAAEAzMzM/MzMzvwAAAEAzMzM/MzMzvwAAAMAzMzM/MzMzPwAAAMAzMzM/MzMzPwAAAMAzMzO/MzMzvwAAAMAzMzO//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q373k"]
+_surfaces = [{
+"aabb": AABB(-0.85, -0.3, -0.85, 1.7, 0.6, 1.7),
+"attribute_data": PackedByteArray("MzP4PTMzgztm5gc+MzODO2bmBz7MzPw7MzP4PczM/DuaGRA+MzODO2fmGz4zM4M7Z+YbPszM/DuaGRA+zMz8O5oZJD4zM4M7Z+YvPjMzgztn5i8+zMz8O5oZJD7MzPw7mhk4PjMzgztn5kM+MzODO2fmQz7MzPw7mhk4PszM/DuaGUw+MzODO2fmVz4zM4M7Z+ZXPmZmfjyaGUw+ZmZ+PJoZYD4zM4M7Z+ZrPjMzgztn5ms+ZmZ+PJoZYD5mZn48"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mplZv5qZmT6amVk/mplZP5qZmT6amVk/mplZP5qZmb6amVk/mplZv5qZmb6amVk/mplZP5qZmT6amVm/mplZv5qZmT6amVm/mplZv5qZmb6amVm/mplZP5qZmb6amVm/mplZv5qZmT6amVm/mplZv5qZmT6amVk/mplZv5qZmb6amVk/mplZv5qZmb6amVm/mplZP5qZmT6amVk/mplZP5qZmT6amVm/mplZP5qZmb6amVm/mplZP5qZmb6amVk/mplZv5qZmT6amVm/mplZP5qZmT6amVm/mplZP5qZmT6amVk/mplZv5qZmT6amVk/mplZv5qZmb6amVk/mplZP5qZmb6amVk/mplZP5qZmb6amVm/mplZv5qZmb6amVm//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_eebub"]
+_surfaces = [{
+"aabb": AABB(-0.852, -0.3, -0.852, 1.704, 0.6, 1.704),
+"attribute_data": PackedByteArray("mhl0PjMzgztn5n8+MzODO2fmfz7MzPw7mhl0PszM/DvNDIQ+MzODOzPziT4zM4M7M/OJPszM/DvNDIQ+zMz8O80Mjj4zM4M7M/OTPjMzgzsz85M+zMz8O80Mjj7MzPw7zQyYPjMzgzsz850+MzODOzPznT7MzPw7zQyYPszM/DvNDKI+MzODOzPzpz4zM4M7M/OnPmZmfjzNDKI+ZmZ+PM0MrD4zM4M7M/OxPjMzgzsz87E+ZmZ+PM0MrD5mZn48"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("rBxav5qZmT6sHFo/rBxaP5qZmT6sHFo/rBxaP5qZmb6sHFo/rBxav5qZmb6sHFo/rBxaP5qZmT6sHFq/rBxav5qZmT6sHFq/rBxav5qZmb6sHFq/rBxaP5qZmb6sHFq/rBxav5qZmT6sHFq/rBxav5qZmT6sHFo/rBxav5qZmb6sHFo/rBxav5qZmb6sHFq/rBxaP5qZmT6sHFo/rBxaP5qZmT6sHFq/rBxaP5qZmb6sHFq/rBxaP5qZmb6sHFo/rBxav5qZmT6sHFq/rBxaP5qZmT6sHFq/rBxaP5qZmT6sHFo/rBxav5qZmT6sHFo/rBxav5qZmb6sHFo/rBxaP5qZmb6sHFo/rBxaP5qZmb6sHFq/rBxav5qZmb6sHFq//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ir3ql"]
+_surfaces = [{
+"aabb": AABB(-1, -0.725, -1, 2, 1.45, 2),
+"attribute_data": PackedByteArray("zQy2PjMzgzsz870+MzODOzPzvT5mZn48zQy2PmZmfjzNDMI+MzODOzPzyT4zM4M7M/PJPmZmfjzNDMI+ZmZ+PM0Mzj4zM4M7M/PVPjMzgzsz89U+ZmZ+PM0Mzj5mZn48zQzaPjMzgzsz8+E+MzODOzPz4T5mZn48zQzaPmZmfjzNDOY+MzODOzPz7T4zM4M7M/PtPjMznzzNDOY+MzOfPM0M8j4zM4M7M/P5PjMzgzsz8/k+MzOfPM0M8j4zM588"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAv5qZOT8AAIA/AACAP5qZOT8AAIA/AACAP5qZOb8AAIA/AACAv5qZOb8AAIA/AACAP5qZOT8AAIC/AACAv5qZOT8AAIC/AACAv5qZOb8AAIC/AACAP5qZOb8AAIC/AACAv5qZOT8AAIC/AACAv5qZOT8AAIA/AACAv5qZOb8AAIA/AACAv5qZOb8AAIC/AACAP5qZOT8AAIA/AACAP5qZOT8AAIC/AACAP5qZOb8AAIC/AACAP5qZOb8AAIA/AACAv5qZOT8AAIC/AACAP5qZOT8AAIC/AACAP5qZOT8AAIA/AACAv5qZOT8AAIA/AACAv5qZOb8AAIA/AACAP5qZOb8AAIA/AACAP5qZOb8AAIC/AACAv5qZOb8AAIC//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5o62x"]
+_surfaces = [{
+"aabb": AABB(-4.2, -0.75, -1.002, 8.4, 1.5, 2.004),
+"attribute_data": PackedByteArray("zQz+PjMzgzua+Q8/MzODO5r5Dz9mZn48zQz+PmZmfjxmBhI/MzODO5n5Ij8zM4M7mfkiP2ZmfjxmBhI/ZmZ+PGYGJT8zM4M7mfkoPzMzgzuZ+Sg/ZmZ+PGYGJT9mZn48ZgYrPzMzgzuZ+S4/MzODO5n5Lj9mZn48ZgYrP2ZmfjxmBjE/MzODO5n5QT8zM4M7mflBPzMznzxmBjE/MzOfPGYGRD8zM4M7mflUPzMzgzuZ+VQ/MzOfPGYGRD8zM588"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ZmaGwAAAQD+JQYA/ZmaGQAAAQD+JQYA/ZmaGQAAAQL+JQYA/ZmaGwAAAQL+JQYA/ZmaGQAAAQD+JQYC/ZmaGwAAAQD+JQYC/ZmaGwAAAQL+JQYC/ZmaGQAAAQL+JQYC/ZmaGwAAAQD+JQYC/ZmaGwAAAQD+JQYA/ZmaGwAAAQL+JQYA/ZmaGwAAAQL+JQYC/ZmaGQAAAQD+JQYA/ZmaGQAAAQD+JQYC/ZmaGQAAAQL+JQYC/ZmaGQAAAQL+JQYA/ZmaGwAAAQD+JQYC/ZmaGQAAAQD+JQYC/ZmaGQAAAQD+JQYA/ZmaGwAAAQD+JQYA/ZmaGwAAAQL+JQYA/ZmaGQAAAQL+JQYA/ZmaGQAAAQL+JQYC/ZmaGwAAAQL+JQYC//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1pbyw"]
+_surfaces = [{
+"aabb": AABB(-2.5, -3.5, -0.75, 5, 7, 1.5),
+"attribute_data": PackedByteArray("ZgZXPzMzgzuZ+WA/MzODO5n5YD+ZmW89ZgZXP5mZbz1mBmM/MzODO5n5bD8zM4M7mflsP5mZbz1mBmM/mZlvPWYGbz8zM4M7mflxPzMzgzuZ+XE/mZlvPWYGbz+ZmW89ZgZ0PzMzgzuZ+XY/MzODO5n5dj+ZmW89ZgZ0P5mZbz0zM4M7MzOIPZmZLz0zM4g9mZkvPc3Mnz0zM4M7zcyfPWZmUD0zM4g9zMy3PTMziD3MzLc9zcyfPWZmUD3NzJ89"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAgwAAAYEAAAEA/AAAgQAAAYEAAAEA/AAAgQAAAYMAAAEA/AAAgwAAAYMAAAEA/AAAgQAAAYEAAAEC/AAAgwAAAYEAAAEC/AAAgwAAAYMAAAEC/AAAgQAAAYMAAAEC/AAAgwAAAYEAAAEC/AAAgwAAAYEAAAEA/AAAgwAAAYMAAAEA/AAAgwAAAYMAAAEC/AAAgQAAAYEAAAEA/AAAgQAAAYEAAAEC/AAAgQAAAYMAAAEC/AAAgQAAAYMAAAEA/AAAgwAAAYEAAAEC/AAAgQAAAYEAAAEC/AAAgQAAAYEAAAEA/AAAgwAAAYEAAAEA/AAAgwAAAYMAAAEA/AAAgQAAAYMAAAEA/AAAgQAAAYMAAAEC/AAAgwAAAYMAAAEC//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_buwkh"]
+_surfaces = [{
+"aabb": AABB(-0.425, -0.425, -0.1, 0.85, 0.85, 0.2),
+"attribute_data": PackedByteArray("MzPIPTMziD3NzNc9MzOIPc3M1z3NzJc9MzPIPc3Mlz0zM+g9MzOIPc3M9z0zM4g9zcz3Pc3Mlz0zM+g9zcyXPZoZBD4zM4g9Z+YHPjMziD1n5gc+zcyXPZoZBD7NzJc9mhkQPjMziD1n5hM+MzOIPWfmEz7NzJc9mhkQPs3Mlz2aGRw+MzOIPWfmIz4zM4g9Z+YjPs3Mjz2aGRw+zcyPPZoZLD4zM4g9Z+YzPjMziD1n5jM+zcyPPZoZLD7NzI89"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("mpnZvpqZ2T7NzMw9mpnZPpqZ2T7NzMw9mpnZPpqZ2b7NzMw9mpnZvpqZ2b7NzMw9mpnZPpqZ2T7NzMy9mpnZvpqZ2T7NzMy9mpnZvpqZ2b7NzMy9mpnZPpqZ2b7NzMy9mpnZvpqZ2T7NzMy9mpnZvpqZ2T7NzMw9mpnZvpqZ2b7NzMw9mpnZvpqZ2b7NzMy9mpnZPpqZ2T7NzMw9mpnZPpqZ2T7NzMy9mpnZPpqZ2b7NzMy9mpnZPpqZ2b7NzMw9mpnZvpqZ2T7NzMy9mpnZPpqZ2T7NzMy9mpnZPpqZ2T7NzMw9mpnZvpqZ2T7NzMw9mpnZvpqZ2b7NzMw9mpnZPpqZ2b7NzMw9mpnZPpqZ2b7NzMy9mpnZvpqZ2b7NzMy9/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d5251"]
+_surfaces = [{
+"aabb": AABB(-0.225, -3.5, -0.475, 0.45, 7, 0.95),
+"attribute_data": PackedByteArray("mhk8PjMziD1n5j8+MzOIPWfmPz7MzPc9mhk8PszM9z2aGUg+MzOIPWfmSz4zM4g9Z+ZLPszM9z2aGUg+zMz3PZoZVD4zM4g9Z+ZbPjMziD1n5ls+zMz3PZoZVD7MzPc9mhlkPjMziD1n5ms+MzOIPWfmaz7MzPc9mhlkPszM9z2aGXQ+MzOIPWfmdz4zM4g9Z+Z3Ps3Mlz2aGXQ+zcyXPc0MgD4zM4g9M/OBPjMziD0z84E+zcyXPc0MgD7NzJc9"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ZmZmvgAAYEAzM/M+ZmZmPgAAYEAzM/M+ZmZmPgAAYMAzM/M+ZmZmvgAAYMAzM/M+ZmZmPgAAYEAzM/O+ZmZmvgAAYEAzM/O+ZmZmvgAAYMAzM/O+ZmZmPgAAYMAzM/O+ZmZmvgAAYEAzM/O+ZmZmvgAAYEAzM/M+ZmZmvgAAYMAzM/M+ZmZmvgAAYMAzM/O+ZmZmPgAAYEAzM/M+ZmZmPgAAYEAzM/O+ZmZmPgAAYMAzM/O+ZmZmPgAAYMAzM/M+ZmZmvgAAYEAzM/O+ZmZmPgAAYEAzM/O+ZmZmPgAAYEAzM/M+ZmZmvgAAYEAzM/M+ZmZmvgAAYMAzM/M+ZmZmPgAAYMAzM/M+ZmZmPgAAYMAzM/O+ZmZmvgAAYMAzM/O+/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0fngu"]
+_surfaces = [{
+"aabb": AABB(-0.575, -1.15, -0.8, 1.15, 2.3, 1.6),
+"attribute_data": PackedByteArray("zQyGPjMziD0z84k+MzOIPTPziT7MzK89zQyGPszMrz3NDI4+MzOIPTPzkT4zM4g9M/ORPszMrz3NDI4+zMyvPc0Mlj4zM4g9M/ObPjMziD0z85s+zMyvPc0Mlj7MzK89zQygPjMziD0z86U+MzOIPTPzpT7MzK89zQygPszMrz3NDKo+MzOIPTPzrT4zM4g9M/OtPs3Mnz3NDKo+zcyfPc0Msj4zM4g9M/O1PjMziD0z87U+zcyfPc0Msj7NzJ89"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMTvzMzkz/NzEw/MzMTPzMzkz/NzEw/MzMTPzMzk7/NzEw/MzMTvzMzk7/NzEw/MzMTPzMzkz/NzEy/MzMTvzMzkz/NzEy/MzMTvzMzk7/NzEy/MzMTPzMzk7/NzEy/MzMTvzMzkz/NzEy/MzMTvzMzkz/NzEw/MzMTvzMzk7/NzEw/MzMTvzMzk7/NzEy/MzMTPzMzkz/NzEw/MzMTPzMzkz/NzEy/MzMTPzMzk7/NzEy/MzMTPzMzk7/NzEw/MzMTvzMzkz/NzEy/MzMTPzMzkz/NzEy/MzMTPzMzkz/NzEw/MzMTvzMzkz/NzEw/MzMTvzMzk7/NzEw/MzMTPzMzk7/NzEw/MzMTPzMzk7/NzEy/MzMTvzMzk7/NzEy//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ps13s"]
+_surfaces = [{
+"aabb": AABB(-0.575, -1.15, -0.802, 1.15, 2.3, 1.604),
+"attribute_data": PackedByteArray("zQy6PjMziD0z870+MzOIPTPzvT7MzK89zQy6PszMrz3NDMI+MzOIPTPzxT4zM4g9M/PFPszMrz3NDMI+zMyvPc0Myj4zM4g9M/PPPjMziD0z888+zMyvPc0Myj7MzK89zQzUPjMziD0z89k+MzOIPTPz2T7MzK89zQzUPszMrz3NDN4+MzOIPTPz4T4zM4g9M/PhPs3Mnz3NDN4+zcyfPc0M5j4zM4g9M/PpPjMziD0z8+k+zcyfPc0M5j7NzJ89"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("MzMTvzMzkz/fT00/MzMTPzMzkz/fT00/MzMTPzMzk7/fT00/MzMTvzMzk7/fT00/MzMTPzMzkz/fT02/MzMTvzMzkz/fT02/MzMTvzMzk7/fT02/MzMTPzMzk7/fT02/MzMTvzMzkz/fT02/MzMTvzMzkz/fT00/MzMTvzMzk7/fT00/MzMTvzMzk7/fT02/MzMTPzMzkz/fT00/MzMTPzMzkz/fT02/MzMTPzMzk7/fT02/MzMTPzMzk7/fT00/MzMTvzMzkz/fT02/MzMTPzMzkz/fT02/MzMTPzMzkz/fT00/MzMTvzMzkz/fT00/MzMTvzMzk7/fT00/MzMTPzMzk7/fT00/MzMTPzMzk7/fT02/MzMTvzMzk7/fT02//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uswbs"]
+_surfaces = [{
+"aabb": AABB(-0.9, -0.9, -0.504, 1.8, 1.8, 1.008),
+"attribute_data": PackedByteArray("zQzuPjMziD0z8/U+MzOIPTPz9T7NzKc9zQzuPs3Mpz3NDPo+MzOIPZr5AD8zM4g9mvkAP83Mpz3NDPo+zcynPWYGAz8zM4g9mfkEPzMziD2Z+QQ/zcynPWYGAz/NzKc9ZgYHPzMziD2Z+Qg/MzOIPZn5CD/NzKc9ZgYHP83Mpz1mBgs/MzOIPZn5Dj8zM4g9mfkOP83Mlz1mBgs/zcyXPWYGET8zM4g9mfkUPzMziD2Z+RQ/zcyXPWYGET/NzJc9"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("ZmZmv2ZmZj8lBgE/ZmZmP2ZmZj8lBgE/ZmZmP2ZmZr8lBgE/ZmZmv2ZmZr8lBgE/ZmZmP2ZmZj8lBgG/ZmZmv2ZmZj8lBgG/ZmZmv2ZmZr8lBgG/ZmZmP2ZmZr8lBgG/ZmZmv2ZmZj8lBgG/ZmZmv2ZmZj8lBgE/ZmZmv2ZmZr8lBgE/ZmZmv2ZmZr8lBgG/ZmZmP2ZmZj8lBgE/ZmZmP2ZmZj8lBgG/ZmZmP2ZmZr8lBgG/ZmZmP2ZmZr8lBgE/ZmZmv2ZmZj8lBgG/ZmZmP2ZmZj8lBgG/ZmZmP2ZmZj8lBgE/ZmZmv2ZmZj8lBgE/ZmZmv2ZmZr8lBgE/ZmZmP2ZmZr8lBgE/ZmZmP2ZmZr8lBgG/ZmZmv2ZmZr8lBgG//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qbsxi"]
+_surfaces = [{
+"aabb": AABB(-0.243, -0.243, -0.08, 0.486, 0.486, 0.16),
+"attribute_data": PackedByteArray("ZgYXPzMziD2Z+Rc/MzOIPZn5Fz/NzI89ZgYXP83Mjz1mBho/MzOIPZn5Gj8zM4g9mfkaP83Mjz1mBho/zcyPPWYGHT8zM4g9mfkdPzMziD2Z+R0/zcyPPWYGHT/NzI89ZgYgPzMziD2Z+SA/MzOIPZn5ID/NzI89ZgYgP83Mjz1mBiM/MzOIPZn5Iz8zM4g9mfkjP83Mjz1mBiM/zcyPPWYGJj8zM4g9mfkmPzMziD2Z+SY/zcyPPWYGJj/NzI89"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_lgr8a"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/tR4vv7UeD4K16M9/tR4Pv7UeD4K16M9/tR4Pv7UeL4K16M9/tR4vv7UeL4K16M9/tR4Pv7UeD4K16O9/tR4vv7UeD4K16O9/tR4vv7UeL4K16O9/tR4Pv7UeL4K16O9/tR4vv7UeD4K16O9/tR4vv7UeD4K16M9/tR4vv7UeL4K16M9/tR4vv7UeL4K16O9/tR4Pv7UeD4K16M9/tR4Pv7UeD4K16O9/tR4Pv7UeL4K16O9/tR4Pv7UeL4K16M9/tR4vv7UeD4K16O9/tR4Pv7UeD4K16O9/tR4Pv7UeD4K16M9/tR4vv7UeD4K16M9/tR4vv7UeL4K16M9/tR4Pv7UeL4K16M9/tR4Pv7UeL4K16O9/tR4vv7UeL4K16O9/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID//////38AgP//////fwCA//////9/AID//////38AgAAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
+
+[node name="butcher_cleaver" type="Node3D" unique_id=2034286229]
+metadata/item_id = "butcher_cleaver"
+metadata/icon_euler = Vector3(12, -15, -34)
+metadata/dimensions = Vector3(9.486072, 12.924999, 2.704)
+
+[node name="00_Grip" type="MeshInstance3D" parent="." unique_id=370141791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.7374997, -0.35000002)
+mesh = SubResource("ArrayMesh_gxwog")
+
+[node name="01_walnut" type="MeshInstance3D" parent="." unique_id=300652739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4624996, -0.35000002)
+mesh = SubResource("ArrayMesh_q373k")
+
+[node name="02_walnut" type="MeshInstance3D" parent="." unique_id=83956011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0124998, -0.35000002)
+mesh = SubResource("ArrayMesh_eebub")
+
+[node name="03_walnut" type="MeshInstance3D" parent="." unique_id=2032118466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.7374997, -0.35000002)
+mesh = SubResource("ArrayMesh_ir3ql")
+
+[node name="04_walnut" type="MeshInstance3D" parent="." unique_id=1860367544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3374997, -0.35000002)
+mesh = SubResource("ArrayMesh_5o62x")
+
+[node name="05_Blade" type="MeshInstance3D" parent="." unique_id=1201387121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8825002, -0.35000002)
+mesh = SubResource("ArrayMesh_1pbyw")
+
+[node name="06_iron" type="MeshInstance3D" parent="." unique_id=359719203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 5.2625003, 0.45)
+mesh = SubResource("ArrayMesh_buwkh")
+
+[node name="07_white" type="MeshInstance3D" parent="." unique_id=320696398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 2.9625, -0.35000002)
+mesh = SubResource("ArrayMesh_d5251")
+
+[node name="08_walnut" type="MeshInstance3D" parent="." unique_id=1542814661]
+transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, -3.75, -0.7374997, -0.35000002)
+mesh = SubResource("ArrayMesh_0fngu")
+
+[node name="09_walnut" type="MeshInstance3D" parent="." unique_id=9235621]
+transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, 3.75, -0.7374997, -0.35000002)
+mesh = SubResource("ArrayMesh_ps13s")
+
+[node name="10_Jewel" type="MeshInstance3D" parent="." unique_id=386869021]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, -1.1374997, 0.75)
+mesh = SubResource("ArrayMesh_uswbs")
+
+[node name="11_Glint" type="MeshInstance3D" parent="." unique_id=1999797931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.306, -0.8674997, 1.272)
+mesh = SubResource("ArrayMesh_qbsxi")

@@ -1,0 +1,76 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_1.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_2.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_4.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_8.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_16.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_32.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_64.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/bar_recipe_2_track.png",
+   "ascent": -197,
+   "height": 3,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

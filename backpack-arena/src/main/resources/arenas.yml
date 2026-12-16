@@ -1,0 +1,62 @@
+# Арены: открываются кубками (meta.yml: кубки за победы в боях и полный забег).
+# Каждая арена открывает свои предметы; до неё они не появляются в магазине матча
+# и в выборе уникального предмета. Предметы, не указанные ни на одной арене, доступны сразу.
+# short — подпись на плитке экрана «Арены» (до ~9 букв); reward-chest — сундук за открытие арены.
+# Крафтовый предмет кладите на арену, где открыты все его ингредиенты.
+arenas:
+  training:
+    name: "Тренировочная площадка"
+    short: "Площадка"
+    trophies: 0
+    items: [leather_pouch, long_tube, corner_bag, wooden_sword, stone_axe, bow, iron_sword, blaze_rod,
+            leather_cap, shield, spiked_shield, reinforced_shield, apple, honey_bottle, golden_apple, healing_potion,
+            amethyst_shard, flame_staff, cactus, iron_ingot, gold_ingot, bee, beehive,
+            guardian_shield, elemental_staff, swarm_crown, ancient_bow, golden_fruit,
+            bread, sweet_berries, snowball, whetstone, golden_sword, honey_cake,
+            stone_sword, woodcutter_axe, flint_knife, ember_wand, firefly, thorn_cleaver, leaf_blade,
+            flail, morning_star, mana_potion, frost_shards, cat_pet, wind_charge, arrow_bundle, cooked_rabbit,
+            belt_pouch, baked_potato, leather_boots]
+  market:
+    name: "Рынок"
+    short: "Рынок"
+    trophies: 30
+    reward-chest: silver
+    items: [satchel, crossbow, iron_chestplate, swiftness_potion, diamond, diamond_sword,
+            frost_crystal, hunter_quiver, ender_pearl,
+            war_banner, chainmail, picnic_basket, fletching_kit, bone, royal_standard,
+            iron_glaive, magma_staff, stormblade, champion_halberd, guardian_javelin, falcon_bow,
+            knight_helm, spiked_pauldron, spellbook, lava_flask, inferno_tome, spider_pet, tipped_arrows,
+            huntress_arrows, hunting_net, signal_rocket, gale_crossbow, pumpkin_pie, harvest_feast, compass]
+  wizard_shop:
+    name: "Магазин волшебника"
+    short: "Волшебник"
+    trophies: 80
+    reward-chest: silver
+    items: [poison_splash, strength_potion, clock, wolf_pup, soul_lantern,
+            rune_stone, campfire, glistering_melon, phoenix_torch, alpha_wolf,
+            spark_wand, rime_scepter, dragon_tooth, geode_sword,
+            plate_greaves, paladin_armor, war_pick, ice_spear, frostfire_torch, smoker, black_widow, hunting_bird]
+  apiary:
+    name: "Пасека"
+    short: "Пасека"
+    trophies: 150
+    reward-chest: gold
+    items: [great_backpack, echo_horn, heart_of_sea, honeycomb_shield,
+            bumblebee_queen, butcher_cleaver, titan_greatsword,
+            royal_jelly, royal_hive, frog_pet, field_anvil]
+  forest:
+    name: "Лесная чаща"
+    short: "Чаща"
+    trophies: 250
+    reward-chest: gold
+    items: [trident, netherite_axe, fox, spyglass,
+            harvest_greataxe, fury_scythe,
+            bear_cub, harpoon, elemental_orb]
+  forge:
+    name: "Кузница"
+    short: "Кузница"
+    trophies: 400
+    reward-chest: gold
+    items: [mace, totem, armor_stand, starforged_pickaxe,
+            deep_pick,
+            netherite_plate, fortress_gate]

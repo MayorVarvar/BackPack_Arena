@@ -4,22 +4,26 @@ import dev.backpackarena.core.content.GameContent;
 import dev.backpackarena.core.economy.Shop;
 import dev.backpackarena.core.grid.BackpackGrid;
 import dev.backpackarena.core.grid.ItemInstance;
+import dev.backpackarena.core.model.GiftDef;
 import dev.backpackarena.core.model.HeroDef;
 import dev.backpackarena.core.model.ItemDef;
+import dev.backpackarena.core.model.RecipeDef;
 import dev.backpackarena.core.model.RelicDef;
-
+import dev.backpackarena.core.progression.Loadout;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
-/** Состояние одного участника в матче: герой, золото, жизни, рюкзак, хранилище, магазин. */
+/**
+ * Состояние одного участника в матче: герой, золото, жизни, рюкзак, хранилище, магазин.
+ * Прогресс вне матча ({@link Loadout}) фиксируется при старте: уровень героя даёт бонусы,
+ * уровни предметов получают все новые экземпляры.
+ */
 public final class RunState {
-
-    /** A gift starts at rank 1 and can be strengthened twice during a run. */
-    public static final int MAX_GIFT_LEVEL = 3;
-    private static final double GIFT_LEVEL_BONUS = 0.25;
 
     private final String ownerName;
     private final HeroDef hero;
@@ -27,9 +31,18 @@ public final class RunState {
     private final BackpackGrid grid = new BackpackGrid();
     private final List<ItemInstance> storage = new ArrayList<>();
     private final List<RelicDef> relics = new ArrayList<>();
-    private final Map<String, Integer> giftLevels = new LinkedHashMap<>();
     private final Shop shop;
     private final Random random;
+    private final RunDecisions decisions = new RunDecisions(this);
+
+    public RunDecisions decisions() { return decisions; }
+
+    private final Fishing fishing = new Fishing();
+    private final Loadout loadout;
+    private final Map<String, Double> heroBonuses;
+    private final Set<String> banished = new HashSet<>();
+    private final RunGift gifts = new RunGift(this);
+    private final UniqueChoice uniques = new UniqueChoice(this);
 
     private int nextInstanceId = 1;
     private int gold;
@@ -40,15 +53,24 @@ public final class RunState {
     private int streak;
     private boolean wonLast;
     private int hammerUses;
-    private int giftTokens;
+    private int banishUses;
     private boolean rewarded;
+    private int itemsBought;
+    private int itemsCrafted;
+    private int relicsPicked;
 
     public RunState(String ownerName, HeroDef hero, GameContent content, Random random) {
+        this(ownerName, hero, content, random, Loadout.NONE);
+    }
+
+    public RunState(String ownerName, HeroDef hero, GameContent content, Random random, Loadout loadout) {
         this.ownerName = ownerName;
         this.hero = hero;
         this.content = content;
         this.random = random;
-        this.lives = content.economy().lives();
+        this.loadout = loadout;
+        this.heroBonuses = Map.copyOf(content.progression().bonusesUpTo(loadout.heroLevel()));
+        this.lives = content.economy().lives() + (int) heroBonus("lives");
         this.gold = content.economy().income(1, false, 0);
         this.shop = new Shop(this);
         giveStartingKit();
@@ -70,15 +92,21 @@ public final class RunState {
         }
     }
 
+    /** Новый экземпляр предмета с уровнем улучшения игрока. */
     public ItemInstance newInstance(ItemDef def) {
-        return new ItemInstance(nextInstanceId++, def);
+        ItemInstance inst = new ItemInstance(nextInstanceId++, def);
+        inst.setLevel(Math.min(loadout.itemLevel(def.id()), content.progression().upgrades().maxLevel()));
+        return inst;
+    }
+
+    /** Определение предмета с учётом уровня улучшения экземпляра — так предмет сражается. */
+    public ItemDef effective(ItemInstance inst) {
+        return inst.def().atLevel(inst.level(), content.progression().upgrades().bonusPerLevel());
     }
 
     /** Кладёт предмет в хранилище, если есть место. */
     public boolean addToStorage(ItemInstance inst) {
-        if (storage.size() >= content.economy().storageSize()) {
-            return false;
-        }
+        if (storage.size() >= content.economy().storageSize()) return false;
         storage.add(inst);
         return true;
     }
@@ -87,8 +115,16 @@ public final class RunState {
         return storage.size() < content.economy().storageSize();
     }
 
+    public Fishing fishing() {
+        return fishing;
+    }
+
     /** Итог боя: обновляет жизни/победы, начисляет доход, открывает новый раунд. */
-    public void finishRound(Outcome outcome) {
+    public Fishing.Result finishRound(Outcome outcome) {
+        return finishRound(outcome, fishing.prepare(grid));
+    }
+
+    public Fishing.Result finishRound(Outcome outcome, Fishing.Cast cast) {
         switch (outcome) {
             case WIN -> {
                 wins++;
@@ -106,11 +142,15 @@ public final class RunState {
                 wonLast = false;
             }
         }
+        int routeGold = decisions.reward(outcome);
         round++;
         if (!isFinished()) {
-            addGold(content.economy().income(round, wonLast, streak));
+            addGold(content.economy().income(round, wonLast, streak) + routeGold);
             shop.startRound();
+            gifts.applyShop();
+            return fishing.resolve(this, cast);
         }
+        return null;
     }
 
     public boolean isFinished() {
@@ -121,68 +161,158 @@ public final class RunState {
         return round == content.economy().relicRound() && relics.size() < content.economy().maxRelics();
     }
 
+    // ---------------------------------------------------------------- дар сезона
+
     /**
-     * Adds a match gift and grants the token used to improve one of the player's gifts.
-     * A gift cannot be received twice in the same run.
-     *
-     * @return false when the player already owns this gift
+     * Дары на выбор в начале матча: {@code choices} случайных из gifts.yml. Пусто — даров нет
+     * или дар уже выбран.
      */
-    public boolean receiveGift(RelicDef relic) {
-        if (relic == null || relics.stream().anyMatch(existing -> existing.id().equals(relic.id()))) {
-            return false;
-        }
+    public List<GiftDef> offerGifts() {
+        return gifts.offer();
+    }
+
+    public List<GiftDef> giftChoices() {
+        return gifts.choices();
+    }
+
+    /** Берёт дар из предложенных: он сразу действует в магазине этого раунда. */
+    public GiftDef chooseGift(int index) {
+        return gifts.choose(index);
+    }
+
+    /** Дар без выбора — боты и тесты. */
+    public void setGift(GiftDef def) {
+        gifts.set(def);
+    }
+
+    public GiftDef gift() {
+        return gifts.gift();
+    }
+
+    /** Уровень дара в этом матче (из {@link Loadout}); 0 — дара нет. */
+    public int giftLevel() {
+        return gifts.level();
+    }
+
+    /** Свойства дара на его уровне; null — дара нет. */
+    public GiftDef.Level giftStats() {
+        return gifts.stats();
+    }
+
+    /** Предмет, который дар принёс в этом раунде (null — не приносил). */
+    public ItemInstance giftItem() {
+        return gifts.item();
+    }
+
+    /** Награду не теряем: в хранилище, а если оно полно — в рюкзак или в хранилище сверх лимита. */
+    void keep(ItemInstance instance) {
+        if (!addToStorage(instance) && !grid.autoPlace(instance)) storage.add(instance);
+    }
+
+    /** Реликвия в коллекцию матча (выбор в раунде реликвии). */
+    public void addRelic(RelicDef relic) {
         relics.add(relic);
-        giftLevels.put(relic.id(), 1);
-        giftTokens++;
-        return true;
+        relicsPicked++;
     }
 
-    /** Current rank of a received gift; legacy callers that add to {@link #relics()} get rank 1. */
-    public int giftLevel(String relicId) {
-        if (relics.stream().noneMatch(relic -> relic.id().equals(relicId))) {
-            return 0;
-        }
-        return giftLevels.getOrDefault(relicId, 1);
+    public int giftsPicked() {
+        return gifts.picked();
     }
 
-    public int giftLevel(RelicDef relic) {
-        return relic == null ? 0 : giftLevel(relic.id());
+    public int relicsPicked() {
+        return relicsPicked;
     }
 
-    /** The multiplier applied to every modifier of an upgraded gift. */
-    public static double giftMultiplier(int level) {
-        return 1.0 + (Math.max(1, level) - 1) * GIFT_LEVEL_BONUS;
+    // ---------------------------------------------------------------- выбор уникального предмета
+
+    /** Наступил раунд выбора уникального предмета, и выбор ещё не предлагался. */
+    public boolean isUniqueRound() {
+        return uniques.isRound();
     }
 
-    /** Spends one match token to increase a selected gift by one rank. */
-    public GiftUpgradeResult upgradeGift(String relicId) {
-        int level = giftLevel(relicId);
-        if (level == 0) {
-            return GiftUpgradeResult.NOT_OWNED;
-        }
-        if (level >= MAX_GIFT_LEVEL) {
-            return GiftUpgradeResult.MAX_LEVEL;
-        }
-        if (giftTokens <= 0) {
-            return GiftUpgradeResult.NOT_ENOUGH_TOKENS;
-        }
-        giftTokens--;
-        giftLevels.put(relicId, level + 1);
-        return GiftUpgradeResult.OK;
+    /** Предлагает уникальные предметы героя и общие (без изгнанных). */
+    public List<ItemDef> offerUniques() {
+        return uniques.offer();
     }
+
+    /** Единственный реролл выбора за unique-reroll-cost золота. */
+    public Shop.Result rerollUniques() {
+        return uniques.reroll();
+    }
+
+    /** Забирает выбранный уникальный предмет: в хранилище, а если оно полно — в рюкзак или сверх лимита. */
+    public ItemInstance chooseUnique(int index) {
+        return uniques.choose(index);
+    }
+
+    public List<ItemDef> uniqueChoices() {
+        return uniques.choices();
+    }
+
+    public boolean uniqueRerolled() {
+        return uniques.rerolled();
+    }
+
+    // ---------------------------------------------------------------- изгнание и прогресс
+
+    /** Камень изгнания открыт уровнем аккаунта. */
+    public boolean banishUnlocked() {
+        return loadout.accountLevel() >= content.progression().banishLevel();
+    }
+
+    public int nextBanishCost() {
+        return content.economy().banishCost(banishUses);
+    }
+
+    /** Отмечает изгнание; списание золота и замену предложений делает {@link Shop#banish}. */
+    public void banish(String itemId) {
+        banished.add(itemId);
+        banishUses++;
+    }
+
+    public Set<String> banished() {
+        return Collections.unmodifiableSet(banished);
+    }
+
+    /** Бонус уровня героя по ключу из progression.yml (0, если нет). */
+    public double heroBonus(String key) {
+        return heroBonuses.getOrDefault(key, 0.0);
+    }
+
+    public Map<String, Double> heroBonuses() {
+        return heroBonuses;
+    }
+
+    public double saleChance() {
+        return hero.saleChance() + heroBonus("sale-chance") + gifts.shop().sale();
+    }
+
+    public int maxLives() {
+        return content.economy().lives() + (int) heroBonus("lives");
+    }
+
+    public Loadout loadout() {
+        return loadout;
+    }
+
+    private List<RecipeDef> recipes;
 
     /**
-     * Snapshot of gifts with rank applied. Combat uses this instead of the mutable collection
-     * returned by {@link #relics()} so upgraded modifiers are deterministic for a battle.
+     * Рецепты этого героя: результат — его предмет или общий. Чужие рецепты не срабатывают и не
+     * подсказываются, даже если все ингредиенты общие.
      */
-    public List<RelicDef> combatRelics() {
-        return relics.stream().map(relic -> {
-            int level = giftLevel(relic);
-            double multiplier = giftMultiplier(level);
-            Map<String, Double> modifiers = new LinkedHashMap<>();
-            relic.modifiers().forEach((key, value) -> modifiers.put(key, value * multiplier));
-            return new RelicDef(relic.id(), relic.name(), relic.description(), relic.material(), relic.rarity(), modifiers);
-        }).toList();
+    public List<RecipeDef> recipes() {
+        if (recipes == null) {
+            List<RecipeDef> own = new ArrayList<>();
+            for (RecipeDef r : content.recipes()) {
+                ItemDef result = content.item(r.result());
+                if (result != null && result.availableFor(hero.id())) {
+                    own.add(r);
+                }
+            }
+            recipes = List.copyOf(own);
+        }
+        return recipes;
     }
 
     public void addGold(int amount) {
@@ -191,17 +321,20 @@ public final class RunState {
 
     /** Списывает золото; false — не хватает (баланс никогда не уходит в минус). */
     public boolean spend(int amount) {
-        if (amount < 0 || gold < amount) {
-            return false;
-        }
+        if (amount < 0 || gold < amount) return false;
         gold -= amount;
         return true;
     }
 
+    /** Модификатор реликвий и дара по ключу (бонусы уровня героя — {@link #heroBonus}). */
     public double relicMod(String key) {
         double sum = 0;
-        for (RelicDef r : combatRelics()) {
+        for (RelicDef r : relics) {
             sum += r.mod(key);
+        }
+        GiftDef.Level g = giftStats();
+        if (g != null) {
+            sum += g.modifiers().getOrDefault(key, 0.0);
         }
         return sum;
     }
@@ -232,14 +365,6 @@ public final class RunState {
 
     public List<RelicDef> relics() {
         return relics;
-    }
-
-    public int giftTokens() {
-        return giftTokens;
-    }
-
-    public Map<String, Integer> giftLevels() {
-        return Map.copyOf(giftLevels);
     }
 
     public Shop shop() {
@@ -282,29 +407,27 @@ public final class RunState {
         hammerUses++;
     }
 
-    /** Отмечает выдачу награды; возвращает false, если награда уже выдавалась. */
-    public boolean markRewarded() {
-        if (rewarded) {
-            return false;
-        }
-        rewarded = true;
-        return true;
+    /** Счётчики для квестов: куплено в магазине и создано по рецептам за матч. */
+    public void countBought() {
+        itemsBought++;
     }
 
-    public enum GiftUpgradeResult {
-        OK("Дар усилен."),
-        NOT_OWNED("Этот дар ещё не получен."),
-        NOT_ENOUGH_TOKENS("Нужен 1 жетон дара."),
-        MAX_LEVEL("Этот дар уже максимального уровня.");
+    public void countCrafted() {
+        itemsCrafted++;
+    }
 
-        private final String message;
+    public int itemsBought() {
+        return itemsBought;
+    }
 
-        GiftUpgradeResult(String message) {
-            this.message = message;
-        }
+    public int itemsCrafted() {
+        return itemsCrafted;
+    }
 
-        public String message() {
-            return message;
-        }
+    /** Отмечает выдачу награды; возвращает false, если награда уже выдавалась. */
+    public boolean markRewarded() {
+        if (rewarded) return false;
+        rewarded = true;
+        return true;
     }
 }

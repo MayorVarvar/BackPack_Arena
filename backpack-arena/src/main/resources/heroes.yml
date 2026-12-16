@@ -1,19 +1,27 @@
-# Герои режима. Все числа можно менять без пересборки: /ba reload
+# Герои режима. Баланс проверен BalanceTest (боты, раунды 3/6/9): каждый герой 46–54% побед. Все числа можно менять без пересборки: /ba reload
 # stats:
 #   max-hp, start-armor, max-stamina, stamina-regen (в сек), max-mana, mana-regen (в сек),
 #   crit-chance (0..1), crit-multiplier (2.0 = x2), sale-chance (шанс скидки в магазине)
 # ability.type: IRON_GUARD | ELEMENT_SWITCH | SWARM | VOLLEY — см. docs/TZ.md
+# color: акцентный цвет героя в меню (hex в кавычках)
+# unlock-gems: цена открытия героя в самоцветах (0 — доступен сразу)
+# mastery: стартовые эффекты героя, открываются на уровне героя с mastery: true (progression.yml)
 heroes:
   bastion:
     name: "Бастион"
     title: "Несокрушимый страж"
+    role: "Танк"
     description: "Танк: копит броню, блокирует удары и возвращает урон шипами."
     material: IRON_CHESTPLATE
+    color: "#9FC3E6"
+    unlock-gems: 0
+    mastery:
+      - {trigger: START, action: ARMOR, amount: 5}
     stats:
-      max-hp: 60
-      start-armor: 15
+      max-hp: 110
+      start-armor: 30
       max-stamina: 5
-      stamina-regen: 1.0
+      stamina-regen: 1.4
       max-mana: 0
       mana-regen: 0
       crit-chance: 0.0
@@ -22,37 +30,42 @@ heroes:
     ability:
       type: IRON_GUARD
       name: "Железная стойка"
-      description: "Каждые 12 с: +20 брони и 4 с отражает 50% урона, поглощённого бронёй."
-      cooldown: 12
+      description: "Каждые 10 с: +30 брони и 4 с отражает 60% урона, поглощённого бронёй."
+      cooldown: 10
       params:
-        armor: 20
+        armor: 30
         duration: 4
-        reflect: 0.5
+        reflect: 0.6
     starting-bags: [leather_pouch, leather_pouch]
     starting-items: [wooden_sword, leather_cap]
 
   elma:
     name: "Эльма"
     title: "Повелительница стихий"
+    role: "Маг"
     description: "Маг: копит ману, поджигает и замораживает врага."
     material: BLAZE_POWDER
+    color: "#FF9A5A"
+    unlock-gems: 0
+    mastery:
+      - {trigger: START, action: CHILL, amount: 3}
     stats:
-      max-hp: 50
+      max-hp: 65
       start-armor: 0
       max-stamina: 5
       stamina-regen: 1.0
       max-mana: 20
-      mana-regen: 1.0
+      mana-regen: 0.6
       crit-chance: 0.0
       crit-multiplier: 2.0
       sale-chance: 0.10
     ability:
       type: ELEMENT_SWITCH
       name: "Смена стихий"
-      description: "Каждые 6 с меняет стихию. Огонь: удары оружием дают 1 Ожог. Лёд: 1 Холод."
-      cooldown: 6
+      description: "Каждые 7 с меняет стихию. Огонь: удары оружием дают 0,5 Ожога. Лёд: 1 Холод."
+      cooldown: 7
       params:
-        burn: 1
+        burn: 0.5
         chill: 1
     starting-bags: [leather_pouch, leather_pouch]
     starting-items: [blaze_rod, amethyst_shard]
@@ -60,10 +73,15 @@ heroes:
   bortnik:
     name: "Бортник"
     title: "Хранитель улья"
+    role: "Рой"
     description: "Рой: питомцы атакуют без выносливости и отравляют."
     material: BEE_NEST
+    color: "#FFD25A"
+    unlock-gems: 450
+    mastery:
+      - {trigger: START, action: THORNS, amount: 1}
     stats:
-      max-hp: 50
+      max-hp: 66
       start-armor: 0
       max-stamina: 5
       stamina-regen: 1.0
@@ -90,26 +108,31 @@ heroes:
   silva:
     name: "Сильва"
     title: "Лесная охотница"
+    role: "Стрелок"
     description: "Стрелок: точность, криты и залпы стрел."
     material: BOW
+    color: "#8FDC6A"
+    unlock-gems: 150
+    mastery:
+      - {trigger: START, action: HASTE, amount: 3}
     stats:
-      max-hp: 45
+      max-hp: 75
       start-armor: 0
       max-stamina: 5
       stamina-regen: 1.0
       max-mana: 0
       mana-regen: 0
-      crit-chance: 0.10
+      crit-chance: 0.15
       crit-multiplier: 2.0
       sale-chance: 0.10
     ability:
       type: VOLLEY
       name: "Лесной залп"
-      description: "Каждые 8 с — 3 стрелы по 3 урона +1 за каждый дальнобойный предмет."
-      cooldown: 8
+      description: "Каждые 7 с — 4 стрелы по 5 урона +1 за каждый дальнобойный предмет."
+      cooldown: 7
       params:
-        arrows: 3
-        damage: 3
+        arrows: 4
+        damage: 5
         per-ranged: 1
         crit: 0.05
     starting-bags: [leather_pouch, leather_pouch]

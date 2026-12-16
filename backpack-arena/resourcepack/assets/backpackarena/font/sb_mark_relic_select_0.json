@@ -1,0 +1,13 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/mark_relic_select.png",
+   "ascent": -2,
+   "height": 40,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 2,
+    "": -1
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/text_s_digits_13.png",
+   "ascent": -185,
+   "height": 13,
+   "chars": [
+    "0123456789.,/%+-",
+    ":×\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_backpack_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_backpack_active.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_shop_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_shop_active.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_recipes_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_recipes_active.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_builds_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_builds_active.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_fight_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_fight_ready.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/button_leave_normal.png",
+   "ascent": 35,
+   "height": 35,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}

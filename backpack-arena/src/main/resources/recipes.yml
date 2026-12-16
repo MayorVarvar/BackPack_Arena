@@ -1,5 +1,6 @@
 # Рецепты: ингредиенты должны лежать в рюкзаке рядом (касаться сторонами), образуя одну группу.
 # Крафт выполняется после боя. Заблокированные (Shift+клик) предметы не участвуют.
+# Рецепт героя собирается из его и общих предметов, общий рецепт — только из общих (проверяется при загрузке).
 recipes:
   diamond_sword:
     ingredients: [iron_sword, diamond]
@@ -16,3 +17,75 @@ recipes:
   beehive:
     ingredients: [bee, bee, honey_bottle]
     result: beehive
+  honey_cake:
+    ingredients: [bread, honey_bottle]
+    result: honey_cake
+  alpha_wolf:
+    ingredients: [bone, wolf_pup]
+    result: alpha_wolf
+  royal_standard:
+    ingredients: [war_banner, gold_ingot]
+    result: royal_standard
+  phoenix_torch:
+    ingredients: [campfire, blaze_rod]
+    result: phoenix_torch
+  stormblade:
+    ingredients: [stone_sword, swiftness_potion]
+    result: stormblade
+  thorn_cleaver:
+    ingredients: [woodcutter_axe, cactus]
+    result: thorn_cleaver
+  champion_halberd:
+    ingredients: [iron_glaive, diamond]
+    result: champion_halberd
+  titan_greatsword:
+    ingredients: [champion_halberd, heart_of_sea]
+    result: titan_greatsword
+  leaf_blade:
+    ingredients: [golden_sword, sweet_berries]
+    result: leaf_blade
+  dragon_tooth:
+    ingredients: [leaf_blade, spyglass]
+    result: dragon_tooth
+  geode_sword:
+    ingredients: [iron_sword, rune_stone]
+    result: geode_sword
+  # ---------------------------------------------------------------- рецепты героев (ноябрь 2026)
+  morning_star:
+    ingredients: [flail, iron_ingot]
+    result: morning_star
+  paladin_armor:
+    ingredients: [knight_helm, plate_greaves]
+    result: paladin_armor
+  fortress_gate:
+    ingredients: [spiked_shield, netherite_plate]
+    result: fortress_gate
+  inferno_tome:
+    ingredients: [spellbook, lava_flask]
+    result: inferno_tome
+  frostfire_torch:
+    ingredients: [ice_spear, frost_shards]
+    result: frostfire_torch
+  black_widow:
+    ingredients: [spider_pet, poison_splash]
+    result: black_widow
+  royal_hive:
+    ingredients: [beehive, royal_jelly]
+    result: royal_hive
+  gale_crossbow:
+    ingredients: [crossbow, wind_charge]
+    result: gale_crossbow
+  huntress_arrows:
+    ingredients: [tipped_arrows, arrow_bundle]
+    result: huntress_arrows
+  # общий рецепт
+  harvest_feast:
+    ingredients: [baked_potato, pumpkin_pie]
+    result: harvest_feast
+
+  tide_rod:
+    ingredients: [river_rod, iron_ingot]
+    result: tide_rod
+  fisher_soup:
+    ingredients: [frost_cod, bread]
+    result: fisher_soup

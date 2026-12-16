@@ -1,0 +1,348 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\uf801": -1,
+        "\uf808": -8,
+        "\uf810": -16,
+        "\uf820": -32,
+        "\uf840": -64,
+        "\uf880": -128
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/profile.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/catalog.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/upgrade.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/recipes.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/builds.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/play.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/collections.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/artifacts.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/item_card.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue00f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/builds_match.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/watch.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue019"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/history.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue01a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/chests.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue01c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/arenas.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue01d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/quests.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue01e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/season.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue01f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/collections_heroes.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/collections_relics.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/leaders.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/achievements.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/gifts.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue026"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/gift_choice.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue027"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_0_open.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_0_locked.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_1_open.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_1_locked.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_2_open.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_2_locked.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_3_open.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/hero_3_locked.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/daily_offers.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue029"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/rarity_cards.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue02a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/build_detail.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue02b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/artifacts.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue02c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/history.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue02d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "backpackarena:gui/sections/collections.png",
+      "ascent": 13,
+      "height": 132,
+      "chars": [
+        "\ue02e"
+      ]
+    }
+  ]
+}

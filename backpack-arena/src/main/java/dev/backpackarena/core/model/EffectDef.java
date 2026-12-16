@@ -7,8 +7,19 @@ package dev.backpackarena.core.model;
  * @param chance   шанс срабатывания 0..1
  * @param manaCost мана, которую нужно потратить (0 — бесплатно)
  * @param interval период для TIMER, секунды
+ * @param perStar  не null — сила умножается на число предметов на звёздах (★), подходящих под фильтр
+ *                 ({@link StarBonus#matches}); без таких предметов эффект не действует
  */
-public record EffectDef(Trigger trigger, Action action, double amount, double chance, int manaCost, double interval) {
+public record EffectDef(Trigger trigger, Action action, double amount, double chance, int manaCost, double interval,
+                        String perStar) {
+
+    public EffectDef(Trigger trigger, Action action, double amount, double chance, int manaCost, double interval) {
+        this(trigger, action, amount, chance, manaCost, interval, null);
+    }
+
+    public EffectDef withAmount(double newAmount) {
+        return new EffectDef(trigger, action, newAmount, chance, manaCost, interval, perStar);
+    }
 
     public enum Trigger {
         /** В начале боя. */
@@ -31,6 +42,8 @@ public record EffectDef(Trigger trigger, Action action, double amount, double ch
         EMPOWER("Усиление", true),
         LIFESTEAL("Вампиризм", true),
         MANA("Мана", true),
+        /** Восстановление выносливости (не выше запаса героя). */
+        STAMINA("Выносливость", true),
         /** Блок части урона входящей атаки (только ON_ATTACKED). */
         BLOCK("Блок", true),
         BURN("Ожог", false),
@@ -73,10 +86,14 @@ public record EffectDef(Trigger trigger, Action action, double amount, double ch
             sb.append("потратить ").append(manaCost).append(" маны → ");
         }
         sb.append(action.displayName()).append(' ').append(fmt(amount));
+        if (perStar != null) {
+            sb.append(" за каждый ★ ").append(StarBonus.filterName(perStar));
+        }
         return sb.toString();
     }
 
     private static String fmt(double v) {
-        return v == Math.floor(v) ? String.valueOf((long) v) : String.valueOf(v);
+        double r = Math.round(v * 10) / 10.0;
+        return r == Math.floor(r) ? String.valueOf((long) r) : String.valueOf(r);
     }
 }

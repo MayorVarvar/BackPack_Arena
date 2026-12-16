@@ -1,12 +1,15 @@
 # Реликвии — пассивные бонусы на весь матч. Выбор 1 из N в раунде economy.match.relic-round.
-# modifiers: max-hp, start-armor, mana-regen, burn-bonus, pet-damage (доля), lifesteal,
-#            accuracy (доля), crit (доля), stamina-regen, thorns
+# hero: id героя — артефакт выпадает только этому герою; без поля — всем.
+# modifiers: max-hp, start-armor, max-mana, mana-regen, burn-bonus, poison-bonus, chill-bonus (стаки
+#            к каждому наложению), pet-damage (доля), lifesteal, accuracy (доля), crit (доля),
+#            crit-damage (доля), stamina-regen, thorns, star-power (доля усиления бонусов звёздных клеток ★)
 relics:
   mana_crystal:
     name: "Кристалл маны"
     description: "+1 к восстановлению маны в секунду."
     material: AMETHYST_CLUSTER
     rarity: EPIC
+    hero: elma
     modifiers: {mana-regen: 1.0}
   blood_amulet:
     name: "Кровавый амулет"
@@ -19,24 +22,28 @@ relics:
     description: "+20 брони в начале боя."
     material: IRON_BLOCK
     rarity: EPIC
+    hero: bastion
     modifiers: {start-armor: 20}
   swarm_relic:
     name: "Реликвия роя"
     description: "Питомцы наносят +25% урона."
     material: HONEY_BLOCK
     rarity: EPIC
+    hero: bortnik
     modifiers: {pet-damage: 0.25}
   forest_charm:
     name: "Лесной талисман"
     description: "+10% точности и +5% крита."
     material: OAK_SAPLING
     rarity: EPIC
+    hero: silva
     modifiers: {accuracy: 0.10, crit: 0.05}
   fire_crystal:
     name: "Кристалл огня"
     description: "Каждое наложение Ожога даёт +1 стак."
     material: MAGMA_CREAM
     rarity: EPIC
+    hero: elma
     modifiers: {burn-bonus: 1}
   heart_stone:
     name: "Камень сердца"
@@ -50,3 +57,112 @@ relics:
     material: FEATHER
     rarity: EPIC
     modifiers: {stamina-regen: 0.3}
+  ancestor_banner:
+    name: "Знамя предков"
+    description: "+10 брони и +2 Шипа в начале боя."
+    material: RED_BANNER
+    rarity: EPIC
+    hero: bastion
+    modifiers: {start-armor: 10, thorns: 2}
+  hourglass:
+    name: "Песочные часы"
+    description: "+0.2 к выносливости и +0.5 к мане в секунду."
+    material: CLOCK
+    rarity: EPIC
+    modifiers: {stamina-regen: 0.2, mana-regen: 0.5}
+  hawk_eye:
+    name: "Ястребиный глаз"
+    description: "+8% точности и +30% урона крита."
+    material: ENDER_EYE
+    rarity: EPIC
+    hero: silva
+    modifiers: {accuracy: 0.08, crit-damage: 0.3}
+  beast_heart:
+    name: "Сердце зверя"
+    description: "Питомцы наносят +20% урона, +10 к здоровью."
+    material: RABBIT_FOOT
+    rarity: EPIC
+    hero: bortnik
+    modifiers: {pet-damage: 0.2, max-hp: 10}
+  ember:
+    name: "Тлеющий уголь"
+    description: "+1 стак к каждому Ожогу и +3% крита."
+    material: FIRE_CHARGE
+    rarity: EPIC
+    hero: elma
+    modifiers: {burn-bonus: 1, crit: 0.03}
+  star_chart:
+    name: "Звёздная карта"
+    description: "Бонусы звёздных клеток (★) сильнее на 50%."
+    material: MAP
+    rarity: EPIC
+    modifiers: {star-power: 0.5}
+  # ---------------------------------------------------------------- ноябрь 2026
+  fortress_seal:
+    name: "Печать крепости"
+    description: "+25 брони и +1 Шип в начале боя."
+    material: SHULKER_SHELL
+    rarity: EPIC
+    hero: bastion
+    modifiers: {start-armor: 25, thorns: 1}
+  oath_ring:
+    name: "Кольцо клятвы"
+    description: "+3 Шипа и +10 к максимальному здоровью."
+    material: NAUTILUS_SHELL
+    rarity: EPIC
+    hero: bastion
+    modifiers: {thorns: 3, max-hp: 10}
+  frost_rune:
+    name: "Руна стужи"
+    description: "Каждое наложение Холода даёт +1 стак."
+    material: POWDER_SNOW_BUCKET
+    rarity: EPIC
+    hero: elma
+    modifiers: {chill-bonus: 1}
+  arcane_focus:
+    name: "Магический фокус"
+    description: "+10 к запасу маны и +0,5 маны в секунду."
+    material: AMETHYST_BLOCK
+    rarity: EPIC
+    hero: elma
+    modifiers: {max-mana: 10, mana-regen: 0.5}
+  queen_pheromone:
+    name: "Феромон матки"
+    description: "Каждое наложение Яда даёт +1 стак."
+    material: GLOW_INK_SAC
+    rarity: EPIC
+    hero: bortnik
+    modifiers: {poison-bonus: 1}
+  pack_collar:
+    name: "Ошейник вожака"
+    description: "Питомцы наносят +30% урона."
+    material: LEAD
+    rarity: EPIC
+    hero: bortnik
+    modifiers: {pet-damage: 0.3}
+  obsidian_tip:
+    name: "Обсидиановый наконечник"
+    description: "Криты наносят на 50% больше урона."
+    material: OBSIDIAN
+    rarity: EPIC
+    hero: silva
+    modifiers: {crit-damage: 0.5}
+  wind_cloak:
+    name: "Плащ ветра"
+    description: "+0,3 к восстановлению выносливости и +5% точности."
+    material: PHANTOM_MEMBRANE
+    rarity: EPIC
+    hero: silva
+    modifiers: {stamina-regen: 0.3, accuracy: 0.05}
+  lucky_coin:
+    name: "Счастливая монета"
+    description: "+5% крита и +3% точности."
+    material: GOLD_NUGGET
+    rarity: EPIC
+    modifiers: {crit: 0.05, accuracy: 0.03}
+  vital_flask:
+    name: "Фляга жизни"
+    description: "+10 к максимальному здоровью и +1 Вампиризм."
+    material: GLASS_BOTTLE
+    rarity: EPIC
+    modifiers: {max-hp: 10, lifesteal: 1}

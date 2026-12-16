@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "backpackarena_client",
+  "version": "${version}",
+  "name": "Backpack Arena Client",
+  "description": "Кнопки на экранах Backpack Arena: вкладки сверху экрана работают по клику мышью.",
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "mixins": [
+    "backpackarena_client.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "dev.backpackarena.client.ArenaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

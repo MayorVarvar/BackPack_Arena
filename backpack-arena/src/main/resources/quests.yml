@@ -1,0 +1,85 @@
+# Квесты: ежедневные задания, сезонный пропуск и испытания сезона.
+#
+# События (event):
+#   play_match     сыграть матч                 win_round     выиграть бой в матче
+#   full_run       пройти забег до конца        earn_trophies получить кубки
+#   buy_item       купить предмет в матче       craft_item    создать предмет по рецепту
+#   open_chest     открыть сундук               upgrade_item  улучшить предмет карточками
+#   pick_gift      выбрать дар в начале матча   pick_relic    выбрать реликвию в матче
+#   dig_artifact   добыть артефакт киркой (Коллекции → Артефакты)
+#
+# Награда (у задания, испытания, уровня сезона) — любые из полей:
+#   coins, cards, gems, chests: [id из meta.yml], season-xp (опыт сезона),
+#   gift-tokens (жетоны даров: 1 жетон поднимает дар на уровень, см. gifts.yml).
+
+daily:
+  # заданий в день; набор на день одинаков для всех вызовов в этот день, у разных игроков — свой
+  tasks-per-day: 3
+  pool:
+    play_3:       { name: "Сыграть 3 матча",               event: play_match,    target: 3,  coins: 40, season-xp: 60 }
+    win_6:        { name: "Выиграть 6 боёв",               event: win_round,     target: 6,  coins: 50, season-xp: 80 }
+    buy_15:       { name: "Купить 15 предметов",           event: buy_item,      target: 15, coins: 40, season-xp: 60 }
+    craft_2:      { name: "Создать 2 предмета по рецепту", event: craft_item,    target: 2,  coins: 50, season-xp: 80 }
+    trophies_12:  { name: "Получить 12 кубков",            event: earn_trophies, target: 12, coins: 50, season-xp: 80 }
+    chest_1:      { name: "Открыть сундук",                event: open_chest,    target: 1,  coins: 30, season-xp: 50 }
+    upgrade_1:    { name: "Улучшить предмет",              event: upgrade_item,  target: 1,  coins: 30, season-xp: 50 }
+    full_run_1:   { name: "Пройти забег до конца",         event: full_run,      target: 1,  coins: 80, gems: 5, season-xp: 120 }
+
+season:
+  id: s1
+  name: "Сезон 1 · Пробуждение"
+  ends: "2026-12-31"
+  xp-per-level: 100
+  # опыт сезона за матч и за каждый выигранный бой (плюс награды заданий и испытаний)
+  match-xp: 10
+  win-xp: 5
+  # награды уровней 1..N по порядку (экран «Сезон» показывает до 27 уровней)
+  levels:
+    - { coins: 60 }
+    - { cards: 6 }
+    - { chests: [bronze] }
+    - { coins: 80 }
+    - { gems: 10 }
+    - { cards: 10 }
+    - { coins: 100 }
+    - { chests: [silver] }
+    - { cards: 12 }
+    - { gems: 15 }
+    - { coins: 120 }
+    - { chests: [bronze, bronze] }
+    - { cards: 15 }
+    - { coins: 150 }
+    - { chests: [silver] }
+    - { gems: 20 }
+    - { cards: 18 }
+    - { coins: 180 }
+    - { chests: [gold] }
+    - { cards: 20 }
+    - { gems: 25 }
+    - { coins: 220 }
+    - { chests: [silver, silver] }
+    - { cards: 25 }
+    - { gems: 30 }
+    - { coins: 300 }
+    - { chests: [gold], gems: 50 }
+
+# испытания сезона: долгие цели; награда — опыт сезона и жетоны даров (меню «Испытания» → «Дары»)
+challenges:
+  first_steps:  { name: "Первые шаги",           event: play_match,    target: 5,   season-xp: 100, coins: 60,      gift-tokens: 1 }
+  warrior:      { name: "Боец",                  event: win_round,     target: 10,  season-xp: 150, coins: 80,      gift-tokens: 1 }
+  digger:       { name: "Рудокоп",               event: dig_artifact,  target: 10,  season-xp: 150, cards: 8,       gift-tokens: 1 }
+  relic_hunter: { name: "Собиратель реликвий",   event: pick_relic,    target: 8,   season-xp: 200, coins: 100,     gift-tokens: 1 }
+  crafter:      { name: "Подмастерье",           event: craft_item,    target: 5,   season-xp: 150, cards: 8,       gift-tokens: 1 }
+  shopper:      { name: "Покупатель",            event: buy_item,      target: 50,  season-xp: 150, coins: 80,      gift-tokens: 1 }
+  smith:        { name: "Кузнец",                event: upgrade_item,  target: 5,   season-xp: 250, coins: 120,     gift-tokens: 1 }
+  collector:    { name: "Кладоискатель",         event: open_chest,    target: 10,  season-xp: 250, cards: 15,      gift-tokens: 1 }
+  veteran:      { name: "Ветеран",               event: win_round,     target: 30,  season-xp: 300, coins: 150,     gift-tokens: 1 }
+  artisan:      { name: "Мастер рецептов",       event: craft_item,    target: 15,  season-xp: 300, cards: 15,      gift-tokens: 1 }
+  merchant:     { name: "Торговец",              event: buy_item,      target: 150, season-xp: 300, coins: 150,     gift-tokens: 1 }
+  climber:      { name: "Восхождение",           event: earn_trophies, target: 150, season-xp: 300, chests: [silver], gift-tokens: 1 }
+  treasure:     { name: "Сокровищница",          event: open_chest,    target: 25,  season-xp: 300, gems: 15,       gift-tokens: 1 }
+  master_smith: { name: "Мастер-кузнец",         event: upgrade_item,  target: 15,  season-xp: 400, gems: 20,       gift-tokens: 1 }
+  champion:     { name: "Чемпион",               event: full_run,      target: 3,   season-xp: 400, gems: 20,       gift-tokens: 2 }
+  regular:      { name: "Завсегдатай арены",     event: play_match,    target: 40,  season-xp: 350, gems: 15,       gift-tokens: 2 }
+  legend:       { name: "Легенда арены",         event: win_round,     target: 80,  season-xp: 500, gems: 30,       gift-tokens: 2 }
+  marathon:     { name: "Марафонец",             event: full_run,      target: 8,   season-xp: 600, chests: [gold],  gift-tokens: 3 }

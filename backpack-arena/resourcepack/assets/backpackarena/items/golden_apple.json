@@ -1,0 +1,443 @@
+{
+ "model": {
+  "type": "minecraft:composite",
+  "models": [
+   {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+     {
+      "when": "white_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_white_0"
+      }
+     },
+     {
+      "when": "white_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_white_1"
+      }
+     },
+     {
+      "when": "white_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_white_2"
+      }
+     },
+     {
+      "when": "white_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_white_3"
+      }
+     },
+     {
+      "when": "orange_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_orange_0"
+      }
+     },
+     {
+      "when": "orange_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_orange_1"
+      }
+     },
+     {
+      "when": "orange_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_orange_2"
+      }
+     },
+     {
+      "when": "orange_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_orange_3"
+      }
+     },
+     {
+      "when": "leather_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_leather_0"
+      }
+     },
+     {
+      "when": "leather_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_leather_1"
+      }
+     },
+     {
+      "when": "leather_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_leather_2"
+      }
+     },
+     {
+      "when": "leather_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_leather_3"
+      }
+     },
+     {
+      "when": "light_gray_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_light_gray_0"
+      }
+     },
+     {
+      "when": "light_gray_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_light_gray_1"
+      }
+     },
+     {
+      "when": "light_gray_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_light_gray_2"
+      }
+     },
+     {
+      "when": "light_gray_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_light_gray_3"
+      }
+     },
+     {
+      "when": "green_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_green_0"
+      }
+     },
+     {
+      "when": "green_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_green_1"
+      }
+     },
+     {
+      "when": "green_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_green_2"
+      }
+     },
+     {
+      "when": "green_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_green_3"
+      }
+     },
+     {
+      "when": "brown_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_brown_0"
+      }
+     },
+     {
+      "when": "brown_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_brown_1"
+      }
+     },
+     {
+      "when": "brown_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_brown_2"
+      }
+     },
+     {
+      "when": "brown_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_brown_3"
+      }
+     },
+     {
+      "when": "red_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_red_0"
+      }
+     },
+     {
+      "when": "red_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_red_1"
+      }
+     },
+     {
+      "when": "red_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_red_2"
+      }
+     },
+     {
+      "when": "red_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_red_3"
+      }
+     },
+     {
+      "when": "yellow_0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_yellow_0"
+      }
+     },
+     {
+      "when": "yellow_1",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_yellow_1"
+      }
+     },
+     {
+      "when": "yellow_2",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_yellow_2"
+      }
+     },
+     {
+      "when": "yellow_3",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/leather_yellow_3"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "on_true": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/bag/rim_top"
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 1,
+    "on_true": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/bag/rim_right"
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 2,
+    "on_true": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/bag/rim_bottom"
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 3,
+    "on_true": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/bag/rim_left"
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "on_true": {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 3,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "backpackarena:item/bag/rivet_tl"
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "on_true": {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 1,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "backpackarena:item/bag/rivet_tr"
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 2,
+    "on_true": {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 1,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "backpackarena:item/bag/rivet_br"
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 2,
+    "on_true": {
+     "type": "minecraft:condition",
+     "property": "minecraft:custom_model_data",
+     "index": 3,
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "backpackarena:item/bag/rivet_bl"
+     },
+     "on_false": {
+      "type": "minecraft:empty"
+     }
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:condition",
+    "property": "minecraft:custom_model_data",
+    "index": 4,
+    "on_true": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/bag/star"
+    },
+    "on_false": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 2,
+    "cases": [
+     {
+      "when": "ok",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/hint_ok"
+      }
+     },
+     {
+      "when": "bad",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/hint_bad"
+      }
+     },
+     {
+      "when": "star",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/bag/hint_star"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:empty"
+    }
+   },
+   {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 1,
+    "cases": [
+     {
+      "when": "none",
+      "model": {
+       "type": "minecraft:empty"
+      }
+     },
+     {
+      "when": "r0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/big/golden_apple_r0"
+      }
+     },
+     {
+      "when": "c0",
+      "model": {
+       "type": "minecraft:model",
+       "model": "backpackarena:item/big/golden_apple_c0"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "backpackarena:item/golden_apple"
+    }
+   }
+  ]
+ }
+}

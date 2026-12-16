@@ -1,15 +1,14 @@
 package dev.backpackarena.core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import dev.backpackarena.core.grid.BackpackGrid;
 import dev.backpackarena.core.grid.ItemInstance;
 import dev.backpackarena.core.model.Cell;
 import dev.backpackarena.core.model.Shape;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class GridAndShapeTest {
 

@@ -1,0 +1,1352 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    "": -1,
+    "": 1,
+    "": -2,
+    "": 2,
+    "": -4,
+    "": 4,
+    "": -8,
+    "": 8,
+    "": -16,
+    "": 16,
+    "": -32,
+    "": 32,
+    "": -64,
+    "": 64,
+    "": -128,
+    "": 128,
+    "": -256,
+    "": 256,
+    "": -512,
+    "": 512
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_0.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_1.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_2.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_3.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_3_1.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_3_2.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_3_3.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_3_4.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4_1.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4_2.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4_3.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4_4.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_4_5.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_5.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_5_1.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_5_2.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_6.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_6_1.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_6_2.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_7.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_8.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/sky_9.png",
+   "ascent": 82,
+   "height": 82,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_0.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_1.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_2.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3_1.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3_2.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3_3.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3_4.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_3_5.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4_1.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4_2.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4_3.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4_4.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_4_5.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_5.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_5_1.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_5_2.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_5_3.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_5_4.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_6.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_6_1.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_6_2.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_6_3.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_6_4.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_7.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_8.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row0_9.png",
+   "ascent": 35,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_0.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_2.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_3.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_3_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_3_2.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_3_3.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_3_4.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_4.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_4_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_4_2.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_4_3.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_4_4.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_5.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_5_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_5_2.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_5_3.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_5_4.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_6.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_6_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_6_2.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_6_3.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_6_4.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_7.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_7_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_8.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_8_1.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row1_9.png",
+   "ascent": -25,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_0.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_2.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_3.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_3_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_3_2.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_3_3.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_3_4.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_4.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_4_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_4_2.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_4_3.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_4_4.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_5.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_5_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_5_2.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_5_3.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_5_4.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_2.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_3.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_4.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_5.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_6.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_7.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_8.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_6_9.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_7.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_7_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_8.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_8_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_9.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row2_9_1.png",
+   "ascent": -85,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_0.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_1.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_2.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_3.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_4.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_5.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_6.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_6_1.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_7.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_7_1.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_8.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_8_1.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_9.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row3_9_1.png",
+   "ascent": -145,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_0.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_1.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_2.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_3.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_4.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_5.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_6.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_7.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_8.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row4_9.png",
+   "ascent": -205,
+   "height": 60,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_0.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_1.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_2.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_3.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_4.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_5.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_6.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_7.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_8.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "backpackarena:screen/backpack/row5_9.png",
+   "ascent": -265,
+   "height": 13,
+   "chars": [
+    ""
+   ]
+  }
+ ]
+}
